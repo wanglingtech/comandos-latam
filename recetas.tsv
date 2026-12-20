@@ -1,0 +1,96 @@
+Git	git status --short	Ver archivos modificados, nuevos y preparados.
+Git	git diff	Comparar los cambios que aún no has preparado.
+Git	git add "archivo.txt"	Preparar un archivo para el siguiente commit.
+Git	git commit -m "Describe tu cambio"	Guardar los cambios preparados con un mensaje.
+Git	git log --oneline --graph --decorate	Ver el historial de commits y ramas en forma de gráfico.
+Git	git switch -c mi-rama	Crear una rama y cambiarte a ella.
+Git	git remote -v	Ver las direcciones de los repositorios remotos.
+Flutter	flutter create mi_app	Crear un proyecto en una carpeta nueva.
+Flutter	flutter devices	Listar tu tablet y otros dispositivos disponibles.
+Flutter	flutter run	Ejecutar la app desde la carpeta que contiene pubspec.yaml.
+Flutter	flutter run -d ID_DISPOSITIVO	Ejecutar en una tablet concreta. Obtén el ID con flutter devices.
+Flutter	flutter run -d linux	Ejecutar la aplicación de escritorio Linux.
+Flutter	flutter run -d chrome	Abrir la versión web en Chrome.
+Flutter	flutter doctor -v	Diagnosticar el SDK, Java, compiladores y dispositivos.
+Flutter	flutter pub get	Instalar las dependencias declaradas en pubspec.yaml.
+Flutter	flutter pub add nombre_paquete	Agregar una dependencia al proyecto.
+Flutter	flutter pub outdated	Ver dependencias con versiones nuevas.
+Flutter	flutter analyze	Buscar errores y advertencias en el código Dart.
+Flutter	flutter test	Ejecutar las pruebas del proyecto.
+Flutter	flutter build apk --debug	Generar un APK de prueba para Android.
+Flutter	flutter build appbundle	Generar el paquete Android para distribución.
+Flutter	flutter build linux	Compilar la aplicación para escritorio Linux.
+Flutter	flutter build web	Compilar el sitio para publicación.
+Flutter	flutter clean	Borrar las carpetas de compilación y caché del proyecto.
+Flutter	flutter gen-l10n	Generar los archivos de traducción de la app.
+Flutter	flutter logs	Leer los registros de la aplicación en un dispositivo.
+Flutter	flutter attach	Conectar el depurador a una app Flutter ya iniciada.
+Flutter	flutter config --list	Mostrar la configuración actual del SDK.
+Flutter	flutter channel	Listar los canales del SDK e identificar el activo.
+Flutter	flutter upgrade	Actualizar el SDK de Flutter en el canal activo.
+Flutter	flutter downgrade	Volver a la última versión activa del canal.
+Flutter	flutter precache --android	Descargar artefactos del motor para desarrollar en Android.
+Flutter	flutter bash-completion	Mostrar el script de autocompletado para Bash.
+Flutter	flutter assemble --help	Consultar objetivos para compilar recursos de Flutter.
+Flutter	flutter build --help	Listar los formatos y plataformas de compilación.
+Flutter	flutter pub --help	Listar acciones para administrar paquetes Dart y Flutter.
+Flutter	flutter drive --help	Consultar cómo ejecutar pruebas de integración dirigidas desde el equipo.
+Flutter	flutter custom-devices list	Ver dispositivos personalizados configurados.
+Flutter	flutter daemon --help	Consultar el servicio de comunicación que usan los editores.
+Flutter	flutter debug-adapter --help	Ver las opciones del adaptador de depuración.
+Flutter	flutter emulators	Listar los emuladores configurados sin iniciarlos.
+Flutter	flutter install -d ID_DISPOSITIVO	Instalar la aplicación del proyecto en un dispositivo.
+Flutter	flutter screenshot -o captura.png	Guardar una captura de la pantalla del dispositivo.
+Flutter	flutter symbolize --help	Ver cómo interpretar trazas usando símbolos de depuración.
+Flutter	flutter widget-preview --help	Consultar cómo previsualizar widgets durante el desarrollo.
+Dart	dart run bin/main.dart	Ejecutar un programa Dart.
+Dart	dart format .	Dar formato a los archivos Dart del proyecto.
+Dart	dart fix --dry-run	Previsualizar correcciones sin escribir cambios.
+Docker	docker ps	Listar los contenedores en ejecución.
+Docker	docker compose up -d	Levantar los servicios del archivo Compose en segundo plano.
+Docker	docker compose logs -f	Seguir los registros del proyecto; Ctrl+C sale de la vista.
+Docker	docker compose stop	Detener los servicios conservando los contenedores.
+Bash / Linux	pwd	Mostrar la ruta de la carpeta actual.
+Bash / Linux	ls -lah	Listar archivos ocultos con tamaños legibles.
+Bash / Linux	cd "ruta/al/proyecto"	Entrar en una carpeta incluso si contiene espacios.
+Bash / Linux	find . -type f -name "*.dart"	Buscar archivos por nombre en subcarpetas.
+Bash / Linux	grep -n "texto" archivo.txt	Buscar texto y mostrar los números de línea.
+Bash / Linux	bash -n script.sh	Comprobar la sintaxis de un script sin ejecutarlo.
+Bash / Linux	for archivo in *.txt; do printf '%s\n' "$archivo"; done	Recorrer archivos desde Bash e imprimir sus nombres.
+PostgreSQL	psql -l	Listar las bases disponibles.
+PostgreSQL	psql -d nombre_base	Conectarse a una base con el cliente psql.
+PostgreSQL	\dt	Listar las tablas visibles. Escribir dentro de psql.
+PostgreSQL	\d nombre_tabla	Ver columnas e índices dentro de psql.
+SQL	SELECT current_database(), current_user;	Consultar en PostgreSQL el nombre de la base y el usuario conectado.
+SQL	SELECT * FROM nombre_tabla LIMIT 10;	Consultar una muestra de diez filas en el editor SQL.
+Python	python3 -m venv .venv	Crear un entorno virtual en la carpeta del proyecto.
+Python	source .venv/bin/activate	Activar el entorno virtual en Bash o zsh.
+Python	python3 -m unittest discover	Descubrir y ejecutar las pruebas unitarias.
+Node.js / TypeScript	npm run	Listar los scripts disponibles del proyecto.
+Node.js / TypeScript	npm run dev	Arrancar el script de desarrollo definido en package.json.
+Node.js / TypeScript	npx tsc --noEmit	Comprobar tipos en un proyecto con TypeScript instalado.
+Rust	cargo check	Verificar el proyecto Rust sin generar el ejecutable final.
+Rust	cargo run	Compilar y ejecutar el proyecto Rust.
+Rust	cargo test	Ejecutar las pruebas Rust.
+Tauri	npm run desktop:dev	Iniciar el escritorio de Padrón Vehicular; este script es específico del proyecto.
+Tauri	npx tauri info	Revisar dependencias del sistema y configuración en un proyecto Tauri.
+Tauri	npx tauri build	Compilar y empaquetar una aplicación Tauri.
+Android / ADB	adb devices -l	Ver las tablets y teléfonos conectados y su autorización USB.
+Android / ADB	adb kill-server	Cerrar el servidor ADB al terminar.
+Android / ADB	adb logcat	Seguir los registros del dispositivo Android.
+Go	go run .	Ejecutar el paquete principal del módulo actual.
+Go	go test ./...	Probar todos los paquetes del módulo.
+C / C++	cc main.c -o programa	Compilar un archivo C.
+C / C++	c++ main.cpp -o programa	Compilar un archivo C++.
+Java / Kotlin	javac Main.java	Compilar una clase Java.
+Java / Kotlin	java Main	Ejecutar una clase compilada con método main.
+Java / Kotlin	kotlinc Main.kt -include-runtime -d app.jar	Compilar un archivo Kotlin a JAR.
+PHP	php -l index.php	Comprobar la sintaxis de un archivo PHP.
+PHP	php artisan list	Listar los comandos disponibles en un proyecto Laravel.
+Ruby	ruby -c app.rb	Validar la sintaxis sin ejecutar el programa.
+C# / .NET	dotnet test	Ejecutar las pruebas de una solución .NET.
+Swift	swift test	Ejecutar las pruebas del paquete Swift.
+Lua	lua main.lua	Ejecutar un archivo Lua.
+Ollama	ollama list	Ver los modelos locales descargados.
+Ollama	ollama off	En este equipo: detener Ollama y liberar memoria.
+Godot	flatpak run org.godotengine.Godot	Abrir el gestor de proyectos Godot instalado por Flatpak.
