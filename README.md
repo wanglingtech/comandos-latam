@@ -1,10 +1,14 @@
-# 桜 Comandos LATAM
+# 桜 DevPal LATAM · Paleta de comandos de software
 
 Paleta offline en español para buscar comandos por tarea, leer qué hacen y adaptar los ejemplos antes de copiarlos. Incluye Git, JavaScript, TypeScript, Prisma ORM 7, Vercel, Flutter, Docker y gestores de paquetes de Linux, Windows, macOS y Termux. Las recetas indican el entorno al que pertenecen: consulta desde cualquier sistema, pega solo en la herramienta correspondiente.
 
 **Windows, macOS, Linux y Android:** descarga el repositorio como ZIP desde GitHub, extráelo y abre `index.html` en un navegador moderno. Es un único archivo autónomo, sin servidor, instalación ni conexión. En Android usa «Abrir con» un navegador que admita archivos HTML locales. Elige una categoría, busca por tarea, selecciona una fila, edita el ejemplo y pulsa **Copiar**. Si el navegador bloquea el portapapeles, usa la selección manual.
 
-**Escritorio GTK en Linux:** con Python 3, PyGObject y GTK 3 instalados, ejecuta `./paleta.py`. En la instalación original de COSMIC también aparece como *Comandos LATAM* con el atajo **Ctrl+Alt+K**. Ese atajo es una preferencia de la instalación local.
+**Escritorio GTK en Linux:** con Python 3, PyGObject y GTK 3 instalados, ejecuta `./paleta.py`. En la instalación original de COSMIC también aparece como *DevPal LATAM* con el atajo **Ctrl+Alt+K**. Ese atajo es una preferencia de la instalación local.
+
+Usa los filtros **Angular**, **Ionic**, **React** y otros frameworks para encontrar sus propias recetas. **Red · diagnóstico** reúne consultas de configuración local, DNS y conectividad e indica el sistema cuando corresponde. En **Paquetes · npm/pnpm/npx** se distingue entre instalar una biblioteca y ejecutar una herramienta temporal. Las recetas de instalación son plantillas: sustituye `nombre-paquete` por el nombre del paquete que quieres instalar.
+
+El retrato vectorial de Rias Gremory se dibujó para esta paleta como fan art en 2D. **Animar fondo** alterna dos composiciones del retrato con un fundido; desmarca la casilla para dejar una composición fija. La versión web respeta la preferencia de movimiento reducido al abrirse. No usa vídeo ni descarga fondos.
 
 ### Mantener el catálogo
 

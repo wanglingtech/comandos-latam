@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Comandos LATAM · Terminal Sakura</title>
+<title>DevPal LATAM · Paleta de comandos de software</title>
+<link rel="icon" href="__RIAS__">
 <style>
 :root{color-scheme:dark;--bg:#141225;--ink:#fff6fd;--accent:#ffabd0;--line:#51455e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
@@ -15,15 +16,25 @@ input{min-width:12rem;flex:1}button{cursor:pointer}button:disabled{opacity:.45}b
 small{color:#f6bdda}code{overflow-wrap:anywhere;color:#fff}#lista span{grid-column:2;color:#dfd5e3;font-size:.88em}
 #estado{min-height:1.5em;color:#ffcae0}label{display:block}footer{color:#cfc1d6;font-size:.86rem}a{color:#ffc1de}
 @media(max-width:560px){#lista button{display:block}#lista small,#lista span{display:block}header{padding:1rem}select{width:100%}}
+body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:url("__RIAS__") right center/min(80vw,700px) auto no-repeat;opacity:.24}
+body::after{background-position:left center;filter:hue-rotate(-12deg);opacity:0}
+body.animada::before{animation:ocaso 36s ease-in-out infinite}
+body.animada::after{animation:luna 36s ease-in-out infinite}
+@keyframes ocaso{0%,45%,100%{opacity:.24}50%,95%{opacity:0}}
+@keyframes luna{0%,45%,100%{opacity:0}50%,95%{opacity:.24}}
+#lista button:not(.activo){background:rgba(33,27,46,.86)}
+header{background:linear-gradient(120deg,#322548,#4a314d)}
+header img{width:68px;height:68px;position:absolute;right:1rem;top:50%;transform:translateY(-50%);border-radius:14px}
+header p,header h1{max-width:calc(100% - 70px)} 
 </style>
 <main><header>
 <svg viewBox="0 0 300 110" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
 <circle cx="216" cy="40" r="30" fill="#ffddce"/><path fill="#4b3455" d="M0 110 110 48 148 75 182 54 300 108v2z"/>
 <path fill="#2f253d" d="m50 110 117-44 32 16 48-35 53 38v25z"/><path fill="none" stroke="#2a2030" stroke-width="4" d="M304 3q-48 15-77 9m47 1-13 16"/>
 <g fill="#ffabd0"><path id="petal" d="M234 12q-13-10-12-3-3 8 12 3Z"/><use href="#petal" x="16" y="-2"/><use href="#petal" x="28" y="16"/><use href="#petal" x="-28" y="13"/><use href="#petal" x="-53" y="40"/></g></svg>
-<p>桜 · TERMINAL SAKURA</p><h1>Comandos LATAM</h1></header>
+<img src="__RIAS__" alt=""><p>桜 · PALETA DE COMANDOS DE SOFTWARE</p><h1>DevPal LATAM</h1></header>
 <div class="barra"><input type="search" id="buscar" aria-label="Buscar comando o tarea" placeholder="Busca: crear rama, Prisma, actualizar…" autofocus><select id="grupo" aria-label="Herramienta"></select></div>
-<div class="acciones"><span id="cuenta"></span><button id="antes">Anterior</button><button id="despues">Siguiente</button></div>
+<div class="acciones"><span id="cuenta"></span><button id="antes">Anterior</button><button id="despues">Siguiente</button><label><input type="checkbox" id="animar" style="min-width:0"> Animar fondo</label></div>
 <ul id="lista" aria-label="Elegir un ejemplo"></ul>
 <label for="ejemplo">Ejemplo editable</label><div class="barra"><input id="ejemplo" spellcheck="false"><button id="copiar">Copiar</button></div>
 <div id="estado" role="status"></div>
@@ -31,6 +42,10 @@ small{color:#f6bdda}code{overflow-wrap:anywhere;color:#fff}#lista span{grid-colu
 <script type="application/json" id="datos">__CATALOGO__</script>
 <script>
 const el = id => document.getElementById(id);
+el("animar").checked=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+function cambiarAnimacion(){document.body.classList.toggle("animada",el("animar").checked)}
+el("animar").onchange=cambiarAnimacion;
+cambiarAnimacion();
 const normal = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const filas = JSON.parse(el("datos").textContent).map(([grupo, comando, descripcion]) =>
   ({grupo, comando, descripcion, indice:normal([grupo, comando, descripcion].join(" "))}));

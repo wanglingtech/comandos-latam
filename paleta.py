@@ -8,7 +8,7 @@ from pathlib import Path
 import gi
 gi.require_version("Gtk", "3.0")
 gi.require_version("Gdk", "3.0")
-from gi.repository import Gdk, Gtk, Pango
+from gi.repository import Gdk, GLib, Gtk, Pango
 
 
 def normalizar(texto):
@@ -30,17 +30,35 @@ class Paleta(Gtk.Application):
         self.buscar.select_region(0, -1)
 
     def construir(self):
-        self.ventana = Gtk.ApplicationWindow(application=self, title="Comandos LATAM")
+        self.ventana = Gtk.ApplicationWindow(application=self, title="DevPal LATAM · Paleta de comandos de software")
+        self.ventana.set_icon_from_file(str(Path(__file__).with_name("arte") / "rias.svg"))
         estilo = Gtk.CssProvider()
         estilo.load_from_path(str(Path(__file__).with_name("sakura.css")))
         Gtk.StyleContext.add_provider_for_screen(self.ventana.get_screen(), estilo,
                                                 Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         self.ventana.set_default_size(940, 560)
+        capas = Gtk.Overlay()
+        self.ventana.add(capas)
+        self.fondos = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE,
+                                transition_duration=1200)
+        capas.add(self.fondos)
+        for nombre in ("ocaso", "luna"):
+            escena = Gtk.Box()
+            escena.set_name(nombre)
+            self.fondos.add_named(escena, nombre)
         caja = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin=14)
-        self.ventana.add(caja)
-        cabecera = Gtk.Label(label="桜   COMANDOS LATAM   ·   Terminal Sakura", xalign=0)
+        capas.add_overlay(caja)
+        titulo = Gtk.Box(spacing=8)
+        caja.pack_start(titulo, False, False, 0)
+        cabecera = Gtk.Label(label="桜   DevPal LATAM   ·   Paleta de comandos de software", xalign=0)
         cabecera.set_name("sakura")
-        caja.pack_start(cabecera, False, False, 0)
+        titulo.pack_start(cabecera, True, True, 0)
+        animar = Gtk.CheckButton(label="Animar fondo")
+        titulo.pack_start(animar, False, False, 0)
+        self.reloj = None
+        animar.connect("toggled", lambda boton: self.animacion(boton.get_active()))
+        animar.set_active(Gtk.Settings.get_default().get_property("gtk-enable-animations"))
+        self.ventana.connect("destroy", lambda *_: self.animacion(False))
         barra = Gtk.Box(spacing=8)
         caja.pack_start(barra, False, False, 0)
         self.buscar = Gtk.SearchEntry(placeholder_text="Buscar por comando o tarea: rama, contenedor, tablet…")
@@ -86,6 +104,18 @@ class Paleta(Gtk.Application):
         self.ventana.connect("key-press-event", self.tecla)
         self.filtrar()
         self.ventana.show_all()
+
+    def animacion(self, activa):
+        if self.reloj is not None:
+            GLib.source_remove(self.reloj)
+            self.reloj = None
+        if activa:
+            self.reloj = GLib.timeout_add_seconds(18, self.cambiar_fondo)
+
+    def cambiar_fondo(self):
+        actual = self.fondos.get_visible_child_name()
+        self.fondos.set_visible_child_name("luna" if actual == "ocaso" else "ocaso")
+        return GLib.SOURCE_CONTINUE
 
     def filtrar(self, *_):
         palabras = normalizar(self.buscar.get_text()).split()

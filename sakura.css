@@ -8,3 +8,20 @@
     border-bottom: 2px solid #f1a8c9;
 }
 treeview:selected { background-color: #68405f; color: #fff4fb; }
+#ocaso, #luna {
+    background-size: cover, 420px 420px;
+    background-repeat: no-repeat;
+}
+#ocaso {
+    background-color: #241929;
+    background-image: linear-gradient(to right, rgba(38,23,40,.95), rgba(38,23,40,.60)), url("arte/rias.svg");
+    background-position: center, right center;
+}
+#luna {
+    background-color: #1c253a;
+    background-image: linear-gradient(to left, rgba(24,34,55,.95), rgba(24,34,55,.60)), url("arte/rias.svg");
+    background-position: center, left center;
+}
+window label, checkbutton { color: #fff3fa; }
+treeview.view { background-color: rgba(28,22,36,.78); color: #fff3fa; }
+treeview.view:selected { background-color: #68405f; }
