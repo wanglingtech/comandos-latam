@@ -1,0 +1,14 @@
+# 桜 Comandos LATAM
+
+Paleta offline en español para buscar comandos por tarea, leer qué hacen y adaptar los ejemplos antes de copiarlos. Incluye Git, JavaScript, TypeScript, Prisma ORM 7, Vercel, Flutter, Docker y gestores de paquetes de Linux, Windows, macOS y Termux. Las recetas indican el entorno al que pertenecen: consulta desde cualquier sistema, pega solo en la herramienta correspondiente.
+
+**Windows, macOS, Linux y Android:** descarga el repositorio como ZIP desde GitHub, extráelo y abre `index.html` en un navegador moderno. Es un único archivo autónomo, sin servidor, instalación ni conexión. En Android usa «Abrir con» un navegador que admita archivos HTML locales. Elige una categoría, busca por tarea, selecciona una fila, edita el ejemplo y pulsa **Copiar**. Si el navegador bloquea el portapapeles, usa la selección manual.
+
+**Escritorio GTK en Linux:** con Python 3, PyGObject y GTK 3 instalados, ejecuta `./paleta.py`. En la instalación original de COSMIC también aparece como *Comandos LATAM* con el atajo **Ctrl+Alt+K**. Ese atajo es una preferencia de la instalación local.
+
+### Mantener el catálogo
+
+- Añade recetas manuales a `recetas/*.tsv`: **categoría**, **comando**, **descripción** (tres campos separados por tabuladores). Incluye versión o plataforma si cambia la sintaxis; indica si un ejemplo modifica producción, un paquete o una base.
+- Las recetas originales están en `recetas.tsv`. El generador prioriza las recetas manuales y deduplica por categoría y comando. No edites `catalogo.json` ni `index.html` a mano.
+- Regenera `catalogo.json` con las fuentes indicadas en [FUENTES.md](FUENTES.md) y después ejecuta `python3 web/generar.py` para actualizar `index.html`. Incluye los archivos generados en el mismo commit que sus fuentes.
+- El diseño Sakura usa CSS y un paisaje vectorial original; no descarga imágenes, fuentes ni scripts de terceros.

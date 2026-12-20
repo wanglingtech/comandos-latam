@@ -31,9 +31,16 @@ class Paleta(Gtk.Application):
 
     def construir(self):
         self.ventana = Gtk.ApplicationWindow(application=self, title="Comandos LATAM")
+        estilo = Gtk.CssProvider()
+        estilo.load_from_path(str(Path(__file__).with_name("sakura.css")))
+        Gtk.StyleContext.add_provider_for_screen(self.ventana.get_screen(), estilo,
+                                                Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
         self.ventana.set_default_size(940, 560)
         caja = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin=14)
         self.ventana.add(caja)
+        cabecera = Gtk.Label(label="桜   COMANDOS LATAM   ·   Terminal Sakura", xalign=0)
+        cabecera.set_name("sakura")
+        caja.pack_start(cabecera, False, False, 0)
         barra = Gtk.Box(spacing=8)
         caja.pack_start(barra, False, False, 0)
         self.buscar = Gtk.SearchEntry(placeholder_text="Buscar por comando o tarea: rama, contenedor, tablet…")

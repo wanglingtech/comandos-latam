@@ -1,0 +1,10 @@
+#sakura {
+    background-image: linear-gradient(to right, #332747, #724568);
+    color: #ffe1eb;
+    padding: 12px 16px;
+    font-size: 16px;
+    font-weight: bold;
+    border-radius: 8px;
+    border-bottom: 2px solid #f1a8c9;
+}
+treeview:selected { background-color: #68405f; color: #fff4fb; }
