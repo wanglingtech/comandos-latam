@@ -1,0 +1,69 @@
+Angular	npx @angular/cli@latest new mi-app	Crear un proyecto Angular en una carpeta nueva sin instalar la CLI globalmente.
+Angular	npx ng version	Consultar las versiones de Angular y de la CLI dentro del proyecto.
+Angular	npx ng serve	Iniciar el servidor de desarrollo con recarga automática.
+Angular	npx ng generate component perfil	Crear un componente Angular llamado perfil.
+Angular	npx ng generate service usuarios	Generar un servicio para compartir lógica entre componentes.
+Angular	npx ng generate guard sesion	Generar un guard para controlar la navegación.
+Angular	npx ng generate pipe moneda	Generar un pipe para transformar valores en plantillas.
+Angular	npx ng test	Ejecutar las pruebas del proyecto.
+Angular	npx ng build --configuration production	Compilar una distribución de producción.
+Angular	npx ng add @angular/material	Instalar Angular Material y ejecutar su asistente de configuración.
+Angular	npx ng update	Consultar qué paquetes Angular tienen actualizaciones compatibles.
+Ionic	npm install -g @ionic/cli	Instalar la CLI de Ionic para disponer del comando ionic.
+Ionic	ionic start mi-app tabs --type=angular	Crear una aplicación con Angular y navegación por pestañas.
+Ionic	ionic start mi-app blank --type=react	Crear una aplicación Ionic React con plantilla vacía.
+Ionic	ionic start mi-app blank --type=vue	Crear una aplicación Ionic Vue.
+Ionic	ionic serve	Probar el proyecto Ionic en el navegador.
+Ionic	ionic build	Compilar los recursos web antes de sincronizarlos con el dispositivo.
+Ionic	ionic info	Ver las versiones de la CLI y del entorno del proyecto.
+Ionic	npx cap add android	Crear el proyecto Android en una app Capacitor con @capacitor/android instalado.
+Ionic	npx cap sync android	Copiar la compilación web y sincronizar los plugins nativos de Android.
+Ionic	npx cap run android	Elegir un dispositivo y ejecutar el proyecto Android con Capacitor.
+React	npm create vite@latest mi-app -- --template react	Crear un proyecto React con JavaScript y Vite.
+React	npm create vite@latest mi-app -- --template react-ts	Crear un proyecto React con TypeScript y Vite.
+React	npm install react react-dom	Añadir las bibliotecas React y React DOM a un proyecto web.
+React	npm install -D @types/react @types/react-dom	Añadir definiciones de tipos de React para TypeScript.
+React	npm run dev	Iniciar el servidor del proyecto React generado por Vite.
+React	npm run build	Generar los archivos de producción usando el script del proyecto.
+React	npm run preview	Revisar localmente la compilación de Vite después de build.
+React	npm install @testing-library/react @testing-library/dom	Instalar bibliotecas de pruebas de componentes; usa -D para registrarlas solo en desarrollo.
+Vue	npm create vue@latest	Iniciar el asistente oficial de Vue y elegir opciones del proyecto.
+Vue	npm create vite@latest mi-app -- --template vue-ts	Crear una aplicación Vue con TypeScript.
+Vue	npm install vue-router	Agregar el enrutador de Vue al proyecto.
+Vue	npm run dev	Iniciar el proyecto Vue generado con Vite.
+Svelte	npx sv create mi-app	Crear un proyecto SvelteKit con su asistente.
+Svelte	npm create vite@latest mi-app -- --template svelte-ts	Crear una app Svelte con TypeScript sin SvelteKit.
+Svelte	npm run check	Comprobar el proyecto si la plantilla define el script check.
+Solid	npm create vite@latest mi-app -- --template solid-ts	Crear una app Solid con TypeScript.
+Preact	npm create vite@latest mi-app -- --template preact	Crear una app Preact con JavaScript.
+Next.js	npx create-next-app@latest mi-app	Crear una aplicación Next.js con el asistente.
+Next.js	npx next dev	Iniciar un proyecto Next.js en desarrollo.
+Next.js	npx next build	Compilar el proyecto para producción.
+Next.js	npx next start	Servir la compilación creada por next build.
+Nuxt	npm create nuxt@latest mi-app	Crear una aplicación Nuxt.
+Nuxt	npm run dev	Ejecutar el servidor de desarrollo del proyecto Nuxt.
+Astro	npm create astro@latest	Iniciar el asistente de creación de sitios Astro.
+Astro	npx astro add react	Añadir la integración de React a un sitio Astro.
+Astro	npx astro build	Construir el sitio para su publicación.
+Express	npm install express	Agregar Express a un proyecto Node.js.
+NestJS	npx @nestjs/cli new mi-api	Crear un proyecto NestJS sin instalar la CLI globalmente.
+NestJS	npx nest generate controller usuarios	Generar un controlador en el proyecto NestJS.
+NestJS	npm run start:dev	Ejecutar en desarrollo con recarga usando el script de NestJS.
+Django	python -m pip install Django	Instalar Django en el entorno virtual activo.
+Django	python -m django startproject mi_sitio	Crear el esqueleto del proyecto Django.
+Django	python manage.py startapp tienda	Crear una aplicación dentro del proyecto.
+Django	python manage.py runserver	Ejecutar el servidor de desarrollo local.
+Django	python manage.py migrate	Aplicar migraciones a la base configurada.
+Django	python manage.py test	Ejecutar las pruebas del proyecto.
+Flask	python -m pip install Flask	Instalar Flask en el entorno virtual activo.
+Flask	python -m flask --app app run	Iniciar la aplicación app con el servidor local.
+FastAPI	python -m pip install "fastapi[standard]"	Instalar FastAPI y sus herramientas de desarrollo.
+FastAPI	fastapi dev main.py	Ejecutar una API local con recarga automática.
+Laravel	composer create-project laravel/laravel mi-app	Crear una aplicación Laravel.
+Laravel	php artisan serve	Arrancar el servidor de desarrollo del proyecto.
+Laravel	php artisan route:list	Mostrar las rutas registradas.
+Laravel	php artisan test	Ejecutar las pruebas del proyecto.
+Ruby on Rails	rails new mi_app	Crear un proyecto Rails.
+Ruby on Rails	bin/rails routes	Mostrar las rutas del proyecto en Linux o macOS.
+Spring Boot	./mvnw spring-boot:run	Iniciar Spring Boot en Linux o macOS con el wrapper Maven del proyecto.
+Spring Boot	.\mvnw.cmd spring-boot:run	Iniciar Spring Boot desde PowerShell en Windows.

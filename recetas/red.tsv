@@ -1,0 +1,17 @@
+Red · diagnóstico	ipconfig	Windows: ver direcciones IP, máscaras y puertas de enlace locales.
+Red · diagnóstico	ipconfig /all	Windows: consultar configuración completa de adaptadores, DNS y DHCP.
+Red · diagnóstico	ipconfig /displaydns	Windows: mostrar la caché local del resolvedor DNS.
+Red · diagnóstico	nslookup example.com	Consultar el registro de dirección de un dominio mediante DNS.
+Red · diagnóstico	nslookup -type=MX example.com	Consultar los servidores de correo publicados en DNS.
+Red · diagnóstico	nslookup -type=NS example.com	Consultar los servidores DNS autoritativos de un dominio.
+Red · diagnóstico	dig +short example.com A	Linux o macOS con dig: mostrar las direcciones IPv4 de un dominio.
+Red · diagnóstico	dig +short example.com AAAA	Mostrar las direcciones IPv6 que publica un dominio.
+Red · diagnóstico	ip -brief address	Linux: resumir direcciones y estado de las interfaces locales.
+Red · diagnóstico	ip route	Linux: listar las rutas y la puerta de enlace predeterminada.
+Red · diagnóstico	resolvectl status	Linux con systemd-resolved: ver los DNS elegidos por interfaz.
+Red · diagnóstico	nmcli device status	Linux con NetworkManager: ver dispositivos y conexiones activas.
+Red · diagnóstico	Get-NetIPConfiguration	PowerShell en Windows: consultar la configuración IP.
+Red · diagnóstico	networksetup -listallnetworkservices	macOS: listar los servicios de red configurados.
+Red · diagnóstico	route -n get default	macOS: mostrar la ruta predeterminada.
+Red · diagnóstico	ping -c 4 example.com	Linux o macOS: enviar cuatro paquetes para comprobar conectividad.
+Red · diagnóstico	ping -n 4 example.com	Windows: enviar cuatro solicitudes y ver la latencia.

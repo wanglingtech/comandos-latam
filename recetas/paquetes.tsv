@@ -1,0 +1,31 @@
+Paquetes · npm	npm init -y	Crear package.json en el directorio actual.
+Paquetes · npm	npm install	Instalar las dependencias de package.json.
+Paquetes · npm	npm ci	Recrear node_modules usando el archivo de bloqueo; requiere un lock compatible.
+Paquetes · npm	npm install nombre-paquete	Instalar una biblioteca de ejecución; sustituye nombre-paquete.
+Paquetes · npm	npm install -D nombre-paquete	Instalar una dependencia solo para desarrollo.
+Paquetes · npm	npm install nombre-paquete@1.2.3 --save-exact	Fijar una versión concreta disponible en el registro.
+Paquetes · npm	npm install -g nombre-paquete	Instalar globalmente una herramienta de línea de comandos.
+Paquetes · npm	npm outdated	Consultar versiones nuevas sin modificar el proyecto.
+Paquetes · npm	npm update nombre-paquete	Actualizar una biblioteca dentro de su rango declarado.
+Paquetes · npm	npm uninstall nombre-paquete	Eliminar la dependencia del proyecto.
+Paquetes · npm	npm uninstall -g nombre-paquete	Desinstalar una herramienta global.
+Paquetes · pnpm	pnpm install	Instalar todas las dependencias del proyecto.
+Paquetes · pnpm	pnpm install --frozen-lockfile	Instalar sin modificar pnpm-lock.yaml; falla si es incompatible.
+Paquetes · pnpm	pnpm add nombre-paquete	Añadir una biblioteca al proyecto.
+Paquetes · pnpm	pnpm add -D nombre-paquete	Añadir una herramienta solo para desarrollo.
+Paquetes · pnpm	pnpm add --global nombre-paquete	Instalar una herramienta global; requiere un directorio global configurado.
+Paquetes · pnpm	pnpm outdated	Consultar paquetes desactualizados.
+Paquetes · pnpm	pnpm up nombre-paquete	Actualizar una biblioteca según el rango declarado.
+Paquetes · pnpm	pnpm remove nombre-paquete	Eliminar una dependencia del proyecto.
+Paquetes · npx	npx --no tsc --version	Ejecutar el compilador ya instalado sin aceptar una descarga si falta.
+Paquetes · npx	npx --package typescript tsc --version	Ejecutar tsc usando el paquete typescript sin añadirlo a package.json.
+Paquetes · npx	npx create-vite@latest mi-app	Ejecutar el generador de Vite; se puede descargar temporalmente.
+Paquetes · npx	npm exec --package=typescript -- tsc --version	Forma equivalente con npm exec: ejecutar una herramienta de un paquete.
+Paquetes · Python	python -m pip install nombre-paquete	Instalar una biblioteca en el entorno del intérprete seleccionado.
+Paquetes · Python	python -m pip install -r requirements.txt	Instalar las dependencias listadas en un archivo.
+Paquetes · Python	python -m pip install --upgrade nombre-paquete	Actualizar una biblioteca.
+Paquetes · Python	python -m pip uninstall nombre-paquete	Eliminar una biblioteca del entorno activo.
+Paquetes · Cargo	cargo add serde	Añadir una dependencia Rust al manifiesto del proyecto.
+Paquetes · Cargo	cargo install ripgrep	Instalar una herramienta distribuida como crate.
+Paquetes · Cargo	cargo remove serde	Retirar una dependencia del proyecto Rust.
+Paquetes · Cargo	cargo uninstall ripgrep	Desinstalar la herramienta instalada con Cargo.
