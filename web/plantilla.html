@@ -1,7 +1,7 @@
 <!doctype html>
 <html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>DevPal LATAM · Paleta de comandos de software</title>
-<link rel="icon" href="__RIAS__">
+<link id="icono" rel="icon" type="image/png">
 <style>
 :root{color-scheme:dark;--bg:#141225;--ink:#fff6fd;--accent:#ffabd0;--line:#51455e}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
@@ -16,47 +16,116 @@ input{min-width:12rem;flex:1}button{cursor:pointer}button:disabled{opacity:.45}b
 small{color:#f6bdda}code{overflow-wrap:anywhere;color:#fff}#lista span{grid-column:2;color:#dfd5e3;font-size:.88em}
 #estado{min-height:1.5em;color:#ffcae0}label{display:block}footer{color:#cfc1d6;font-size:.86rem}a{color:#ffc1de}
 @media(max-width:560px){#lista button{display:block}#lista small,#lista span{display:block}header{padding:1rem}select{width:100%}}
-body::before,body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:-1;background:url("__RIAS__") right center/min(80vw,700px) auto no-repeat;opacity:.24}
-body::after{background-position:left center;filter:hue-rotate(-12deg);opacity:0}
-body.animada::before{animation:ocaso 36s ease-in-out infinite}
-body.animada::after{animation:luna 36s ease-in-out infinite}
-@keyframes ocaso{0%,45%,100%{opacity:.24}50%,95%{opacity:0}}
-@keyframes luna{0%,45%,100%{opacity:0}50%,95%{opacity:.24}}
+.fondo{position:fixed;inset:0;pointer-events:none;z-index:-1;background-position:center;background-size:cover;opacity:0;transition:opacity 1.2s}
+.fondo.visible{opacity:.36}
+@media(prefers-reduced-motion:reduce){.fondo{transition:none}}
+.categorias{position:relative}
+.categorias summary{cursor:pointer;background:#262035;border:1px solid var(--line);border-radius:8px;padding:.55rem .8rem}
+.panel{position:absolute;right:0;top:100%;z-index:5;background:#241e34;border:1px solid var(--line);border-radius:8px;padding:.5rem;width:min(270px,86vw);box-shadow:0 12px 30px #0b0715cc}
+.panel input{width:100%;min-width:0}
+.lista-categorias{max-height:min(13rem,33vh);overflow-y:auto;overflow-x:hidden;margin-top:.4rem;display:flex;flex-direction:column;gap:2px}
+.lista-categorias button{flex:none;width:100%;text-align:left;background:transparent;border:0;border-radius:6px;padding:.4rem .55rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.lista-categorias button:hover,.lista-categorias button:focus-visible{background:#423046;border:0}
+.lista-categorias button[aria-selected=true]{background:#68405f;color:#fff}
+.lista-categorias .vacio{margin:.3rem .5rem;color:#cfc1d6;font-size:.88em}
+@media(max-width:560px){.categorias{width:100%}.panel{left:0;right:auto}}
 #lista button:not(.activo){background:rgba(33,27,46,.86)}
 header{background:linear-gradient(120deg,#322548,#4a314d)}
 header img{width:68px;height:68px;position:absolute;right:1rem;top:50%;transform:translateY(-50%);border-radius:14px}
 header p,header h1{max-width:calc(100% - 70px)} 
 </style>
-<main><header>
+<div class="fondo" aria-hidden="true"></div><div class="fondo" aria-hidden="true"></div><main><header>
 <svg viewBox="0 0 300 110" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
 <circle cx="216" cy="40" r="30" fill="#ffddce"/><path fill="#4b3455" d="M0 110 110 48 148 75 182 54 300 108v2z"/>
 <path fill="#2f253d" d="m50 110 117-44 32 16 48-35 53 38v25z"/><path fill="none" stroke="#2a2030" stroke-width="4" d="M304 3q-48 15-77 9m47 1-13 16"/>
 <g fill="#ffabd0"><path id="petal" d="M234 12q-13-10-12-3-3 8 12 3Z"/><use href="#petal" x="16" y="-2"/><use href="#petal" x="28" y="16"/><use href="#petal" x="-28" y="13"/><use href="#petal" x="-53" y="40"/></g></svg>
-<img src="__RIAS__" alt=""><p>桜 · PALETA DE COMANDOS DE SOFTWARE</p><h1>DevPal LATAM</h1></header>
-<div class="barra"><input type="search" id="buscar" aria-label="Buscar comando o tarea" placeholder="Busca: crear rama, Prisma, actualizar…" autofocus><select id="grupo" aria-label="Herramienta"></select></div>
-<div class="acciones"><span id="cuenta"></span><button id="antes">Anterior</button><button id="despues">Siguiente</button><label><input type="checkbox" id="animar" style="min-width:0"> Animar fondo</label></div>
+<img id="logo" alt=""><p>桜 · PALETA DE COMANDOS DE SOFTWARE</p><h1>DevPal LATAM</h1></header>
+<div class="barra"><input type="search" id="buscar" aria-label="Buscar comando o tarea" placeholder="Busca: crear rama, Prisma, actualizar…" autofocus><details id="categorias" class="categorias"><summary>Categoría: Todas</summary><div class="panel"><input type="search" id="buscaGrupo" placeholder="Filtrar categorías…" aria-label="Filtrar categorías" autocomplete="off"><div id="grupo" class="lista-categorias" role="listbox" aria-label="Categorías"></div></div></details></div>
+<div class="acciones"><span id="cuenta"></span><button id="antes">Anterior</button><button id="despues">Siguiente</button><label><input type="checkbox" id="animar" style="min-width:0"> Rotar imágenes</label></div>
 <ul id="lista" aria-label="Elegir un ejemplo"></ul>
 <label for="ejemplo">Ejemplo editable</label><div class="barra"><input id="ejemplo" spellcheck="false"><button id="copiar">Copiar</button></div>
 <div id="estado" role="status"></div>
 <footer>Selecciona una receta, adapta sus argumentos y copia. Nada se ejecuta aquí. · Ejemplos adaptados de <a href="https://github.com/tldr-pages/tldr">tldr-pages</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) y Git; véase FUENTES.md.</footer></main>
 <script type="application/json" id="datos">__CATALOGO__</script>
+<script type="application/json" id="arte">__ARTE__</script>
 <script>
 const el = id => document.getElementById(id);
 el("animar").checked=!matchMedia("(prefers-reduced-motion: reduce)").matches;
-function cambiarAnimacion(){document.body.classList.toggle("animada",el("animar").checked)}
+const arte=JSON.parse(el("arte").textContent), capas=document.querySelectorAll(".fondo");
+let turno=0, reloj;
+function mostrarArte(){
+  const capa=turno%2;
+  capas[capa].style.backgroundImage=`url("${arte.fondos[turno%arte.fondos.length]}")`;
+  capas[capa].classList.add("visible");capas[1-capa].classList.remove("visible");
+  el("logo").src=el("icono").href=arte.logos[turno%arte.logos.length];
+}
+function cambiarAnimacion(){
+  clearInterval(reloj);
+  if(el("animar").checked && !document.hidden) reloj=setInterval(()=>{turno++;mostrarArte()},18000);
+}
 el("animar").onchange=cambiarAnimacion;
+document.addEventListener("visibilitychange",cambiarAnimacion);
+mostrarArte();
 cambiarAnimacion();
 const normal = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
 const filas = JSON.parse(el("datos").textContent).map(([grupo, comando, descripcion]) =>
   ({grupo, comando, descripcion, indice:normal([grupo, comando, descripcion].join(" "))}));
 let resultado = [], inicio = 0;
 const limite = 50;
-for (const grupo of ["Todas", ...Array.from(new Set(filas.map(x=>x.grupo))).sort()]) {
-  el("grupo").add(new Option(grupo,grupo));
+const categorias=["Todas", ...Array.from(new Set(filas.map(x=>x.grupo))).sort()];
+let categoria="Todas";
+function listarCategorias(){
+  const cont=el("grupo"), filtro=normal(el("buscaGrupo").value);
+  cont.replaceChildren();
+  const visibles=categorias.filter(g=>normal(g).includes(filtro));
+  for(const nombre of visibles){
+    const boton=document.createElement("button");
+    boton.type="button"; boton.textContent=nombre; boton.dataset.grupo=nombre;
+    boton.setAttribute("role","option");
+    boton.setAttribute("aria-selected",String(nombre===categoria));
+    boton.onclick=()=>elegirCategoria(nombre);
+    cont.append(boton);
+  }
+  if(!visibles.length){
+    const aviso=document.createElement("p");
+    aviso.className="vacio"; aviso.textContent="Sin categorías parecidas.";
+    cont.append(aviso);
+  }
+  cont.querySelector('[aria-selected="true"]')?.scrollIntoView({block:"nearest"});
 }
+function elegirCategoria(nombre){
+  categoria=nombre;
+  el("categorias").querySelector("summary").textContent=`Categoría: ${nombre}`;
+  el("categorias").open=false; filtrar(); el("buscar").focus();
+}
+el("categorias").ontoggle=()=>{
+  if(el("categorias").open){
+    listarCategorias(); el("buscaGrupo").focus(); el("buscaGrupo").select();
+  } else el("buscaGrupo").value="";
+};
+el("buscaGrupo").oninput=listarCategorias;
+el("buscaGrupo").onkeydown=e=>{
+  if(e.key==="Enter"){
+    e.preventDefault();
+    const primera=el("grupo").querySelector("button");
+    if(primera) elegirCategoria(primera.dataset.grupo);
+  } else if(e.key==="ArrowDown"){
+    e.preventDefault(); el("grupo").querySelector("button")?.focus();
+  }
+};
+el("grupo").onkeydown=e=>{
+  const botones=[...el("grupo").querySelectorAll("button")];
+  const i=botones.indexOf(document.activeElement);
+  if(e.key==="ArrowDown"){e.preventDefault(); botones[Math.min(i+1,botones.length-1)]?.focus()}
+  else if(e.key==="ArrowUp"){e.preventDefault(); (i<=0?el("buscaGrupo"):botones[i-1]).focus()}
+  else if(e.key==="Enter"||e.key===" "){e.preventDefault(); if(i>=0) elegirCategoria(botones[i].dataset.grupo)}
+};
+el("categorias").onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();el("categorias").open=false;el("categorias").querySelector("summary").focus()}};
+document.addEventListener("pointerdown",e=>{if(!el("categorias").contains(e.target))el("categorias").open=false});
+listarCategorias();
 function filtrar() {
   const palabras = normal(el("buscar").value).trim().split(/\s+/);
-  resultado = filas.filter(x=>(el("grupo").value==="Todas" || x.grupo===el("grupo").value)
+  resultado = filas.filter(x=>(categoria==="Todas" || x.grupo===categoria)
     && palabras.every(p=>x.indice.includes(p)));
   inicio=0;
   pagina();
@@ -101,7 +170,7 @@ async function copiar(){
 }
 el("antes").onclick=()=>{inicio-=limite;pagina()};
 el("despues").onclick=()=>{inicio+=limite;pagina()};
-el("buscar").oninput=filtrar; el("grupo").onchange=filtrar;
+el("buscar").oninput=filtrar;
 el("copiar").onclick=copiar;
 for(const id of ["buscar","ejemplo"]) el(id).onkeydown=e=>{if(e.key==="Enter") copiar()};
 filtrar();

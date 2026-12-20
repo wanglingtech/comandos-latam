@@ -8,20 +8,45 @@
     border-bottom: 2px solid #f1a8c9;
 }
 treeview:selected { background-color: #68405f; color: #fff4fb; }
-#ocaso, #luna {
-    background-size: cover, 420px 420px;
-    background-repeat: no-repeat;
-}
-#ocaso {
-    background-color: #241929;
-    background-image: linear-gradient(to right, rgba(38,23,40,.95), rgba(38,23,40,.60)), url("arte/rias.svg");
-    background-position: center, right center;
-}
-#luna {
-    background-color: #1c253a;
-    background-image: linear-gradient(to left, rgba(24,34,55,.95), rgba(24,34,55,.60)), url("arte/rias.svg");
-    background-position: center, left center;
-}
 window label, checkbutton { color: #fff3fa; }
 treeview.view { background-color: rgba(28,22,36,.78); color: #fff3fa; }
 treeview.view:selected { background-color: #68405f; }
+
+/* Controles oscuros explícitos: no depender del tema claro u oscuro del escritorio. */
+entry, searchentry {
+    background-image: none;
+    background-color: #241e34;
+    color: #fff3fa;
+    border: 1px solid #6d5a7a;
+    border-radius: 8px;
+    box-shadow: none;
+    caret-color: #ffabd0;
+}
+entry selection { background-color: #a84d7a; color: #fff; }
+entry image { color: #ffabd0; }
+button, menubutton > button {
+    background-image: none;
+    background-color: #2b233a;
+    color: #fff3fa;
+    border: 1px solid #6d5a7a;
+    border-radius: 8px;
+    box-shadow: none;
+    text-shadow: none;
+}
+button:hover, menubutton > button:hover { background-color: #43334b; border-color: #ffabd0; }
+button:disabled { opacity: .5; }
+treeview.view { background-color: rgba(28,22,36,.78); color: #fff3fa; }
+treeview.view:selected { background-color: #68405f; }
+treeview.view header button {
+    background-color: #332947;
+    color: #ffd9e8;
+    border: 0;
+    border-bottom: 1px solid #6d5a7a;
+    border-radius: 0;
+    padding: 5px;
+}
+checkbutton { color: #fff3fa; }
+checkbutton check { background-color: #241e34; border: 1px solid #8b719b; }
+checkbutton check:checked { background-color: #db6b9e; }
+popover { background-color: #241e34; border: 1px solid #6d5a7a; }
+popover entry { background-color: #1c1628; color: #fff3fa; }

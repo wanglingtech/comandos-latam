@@ -13,8 +13,14 @@ def generar():
     plantilla = (WEB / "plantilla.html").read_text(encoding="utf-8")
     if plantilla.count("__CATALOGO__") != 1:
         raise ValueError("La plantilla requiere un marcador de catálogo.")
-    icono = base64.b64encode((ROOT / "arte/rias.svg").read_bytes()).decode("ascii")
-    html = plantilla.replace("__RIAS__", "data:image/svg+xml;base64," + icono)
+    def imagenes(carpeta, extension, mime):
+        return ["data:" + mime + ";base64," + base64.b64encode(p.read_bytes()).decode("ascii")
+                for p in sorted((ROOT / "arte" / carpeta).glob("*." + extension))]
+    arte = {"logos": imagenes("logos", "png", "image/png"),
+            "fondos": imagenes("fondos", "jpg", "image/jpeg")}
+    if not all(arte.values()):
+        raise ValueError("Faltan logos o fondos en arte/")
+    html = plantilla.replace("__ARTE__", json.dumps(arte))
     (ROOT / "index.html").write_text(html.replace("__CATALOGO__", datos), encoding="utf-8")
 
 
