@@ -1,0 +1,52 @@
+JavaScript	node app.js	Ejecutar un programa JavaScript con Node.js.
+JavaScript	node --watch app.js	Reiniciar automáticamente el programa al guardar cambios.
+JavaScript	node --check app.js	Revisar la sintaxis sin ejecutar el archivo.
+JavaScript	node --test	Descubrir y ejecutar las pruebas de Node.
+JavaScript	npm init -y	Crear package.json con los valores predeterminados.
+JavaScript	npm install	Instalar las dependencias del proyecto.
+JavaScript	npm ci	Recrear node_modules usando las versiones del archivo de bloqueo.
+JavaScript	npm install lodash	Añadir una biblioteca de ejecución al proyecto.
+JavaScript	npm install -D eslint	Añadir una herramienta solo para desarrollo.
+JavaScript	npm outdated	Ver paquetes con versiones más recientes.
+JavaScript	npm update	Actualizar dependencias dentro de los rangos declarados.
+JavaScript	npm uninstall lodash	Quitar una dependencia del proyecto y actualizar el archivo de bloqueo.
+JavaScript	pnpm add lodash	Instalar una biblioteca con pnpm.
+JavaScript	pnpm update lodash	Actualizar la biblioteca dentro del rango permitido.
+JavaScript	pnpm remove lodash	Quitar la biblioteca con pnpm.
+TypeScript	npm install -D typescript @types/node	Instalar el compilador y los tipos de Node para desarrollo.
+TypeScript	npx tsc --init	Crear tsconfig.json en el proyecto.
+TypeScript	npx tsc --noEmit	Comprobar tipos sin generar JavaScript.
+TypeScript	npx tsc --watch --noEmit	Revisar los tipos cada vez que cambie un archivo.
+TypeScript	npx tsc -p tsconfig.json	Compilar usando la configuración indicada.
+TypeScript	npx tsc --showConfig	Mostrar la configuración efectiva del compilador.
+TypeScript	npx tsc --build	Compilar proyectos con referencias en orden de dependencia.
+TypeScript	npm install -D tsx	Instalar un ejecutor de archivos TypeScript.
+TypeScript	npx tsx src/main.ts	Ejecutar un archivo con tsx sin generar una compilación separada.
+TypeScript	npm update typescript	Actualizar el compilador dentro de la versión permitida.
+TypeScript	npm uninstall tsx	Eliminar el ejecutor de la lista de dependencias.
+Prisma ORM 7	npm install -D prisma@7	Instalar la CLI de la versión mayor 7 usada por estas recetas.
+Prisma ORM 7	npm install @prisma/client@7	Instalar el cliente de la misma versión mayor que la CLI.
+Prisma ORM 7	npx prisma -v	Ver las versiones locales de CLI y cliente.
+Prisma ORM 7	npx prisma init --datasource-provider postgresql	Inicializar la configuración para PostgreSQL.
+Prisma ORM 7	npx prisma validate	Validar el esquema Prisma del proyecto.
+Prisma ORM 7	npx prisma format	Formatear el archivo de esquema.
+Prisma ORM 7	npx prisma generate	Regenerar el cliente después de modificar el esquema.
+Prisma ORM 7	npx prisma migrate status	Comparar el historial local de migraciones con la base configurada.
+Prisma ORM 7	npx prisma migrate dev --name agregar_producto	Crear y aplicar una migración en la base de desarrollo.
+Prisma ORM 7	npx prisma migrate deploy	Aplicar migraciones pendientes a la base configurada; comprobar antes el destino.
+Prisma ORM 7	npx prisma studio	Abrir el editor visual de datos.
+Prisma ORM 7	npm uninstall prisma @prisma/client	Quitar CLI y cliente del proyecto; no elimina la base de datos.
+Vercel	npm install -D vercel	Instalar la CLI en el proyecto.
+Vercel	npx vercel login	Autenticarse en Vercel.
+Vercel	npx vercel whoami	Ver qué cuenta está activa.
+Vercel	npx vercel link	Vincular la carpeta con un proyecto remoto.
+Vercel	npx vercel dev	Ejecutar el entorno de desarrollo local.
+Vercel	npx vercel env ls	Ver los nombres de variables configuradas.
+Vercel	npx vercel env pull .env.local	Descargar variables a un archivo local; no subirlo al repositorio.
+Vercel	npx vercel build	Preparar una compilación local.
+Vercel	npx vercel	Crear un despliegue de vista previa en la cuenta vinculada.
+Vercel	npx vercel --prod	Publicar en producción; cambia la versión que reciben tus visitantes.
+Vercel	npx vercel ls	Listar despliegues de la cuenta o proyecto.
+Vercel	npx vercel inspect URL_DEL_DESPLIEGUE	Consultar el estado de un despliegue.
+Vercel	npm update vercel	Actualizar la CLI local.
+Vercel	npm uninstall vercel	Quitar la CLI local; los despliegues remotos se conservan.

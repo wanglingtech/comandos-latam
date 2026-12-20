@@ -57,8 +57,12 @@ def build(zipfile, po):
     def add(group, command, description):
         entries.setdefault((group, command), description)
 
-    for line in (ROOT / "recetas.tsv").read_text().splitlines():
-        add(*line.split("\t"))
+    for file in [ROOT / "recetas.tsv", *sorted((ROOT / "recetas").glob("*.tsv"))]:
+        for number, line in enumerate(file.read_text(encoding="utf-8").splitlines(), 1):
+            fields = line.split("\t")
+            if len(fields) != 3 or not all(field.strip() for field in fields):
+                raise ValueError(f"{file.name}:{number}: se esperan tres campos TSV")
+            add(*fields)
 
     groups = {name: group for group, names in CATEGORIES.items() for name in names.split()}
     with ZipFile(zipfile) as pages:

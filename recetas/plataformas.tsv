@@ -1,0 +1,29 @@
+Termux · Android	pkg search python	Buscar paquetes para el entorno Termux.
+Termux · Android	pkg show python	Ver la descripción y dependencias del paquete.
+Termux · Android	pkg update	Actualizar el índice de paquetes.
+Termux · Android	pkg upgrade	Actualizar los paquetes instalados.
+Termux · Android	pkg install git	Instalar Git dentro de Termux, sin sudo.
+Termux · Android	pkg install nodejs-lts	Instalar Node.js LTS en Android.
+Termux · Android	pkg install python	Instalar Python en Termux.
+Termux · Android	pkg list-installed	Listar los paquetes instalados.
+Termux · Android	pkg uninstall nombre-paquete	Desinstalar el paquete indicado de Termux.
+Termux · Android	termux-setup-storage	Solicitar acceso al almacenamiento compartido del dispositivo.
+Termux · Android	termux-info	Consultar la versión de Termux y su entorno.
+Windows · WinGet	winget search Git.Git	Buscar Git en las fuentes de Windows.
+Windows · WinGet	winget install --id Git.Git -e	Instalar el paquete con su identificador exacto.
+Windows · WinGet	winget list	Listar programas instalados.
+Windows · WinGet	winget upgrade	Ver actualizaciones disponibles.
+Windows · WinGet	winget upgrade --id Git.Git -e	Actualizar un único programa.
+Windows · WinGet	winget uninstall --id Git.Git -e	Desinstalar Git en Windows.
+macOS · Homebrew	brew search jq	Buscar una fórmula o aplicación.
+macOS · Homebrew	brew install jq	Instalar la herramienta jq.
+macOS · Homebrew	brew update	Actualizar el índice y Homebrew.
+macOS · Homebrew	brew outdated	Ver fórmulas que pueden actualizarse.
+macOS · Homebrew	brew upgrade jq	Actualizar solo jq.
+macOS · Homebrew	brew uninstall jq	Desinstalar la fórmula jq.
+Linux · APT	apt search nombre	Buscar un paquete en Debian, Ubuntu o Pop!_OS.
+Linux · APT	sudo apt update	Actualizar el índice del sistema; requiere administrador.
+Linux · APT	sudo apt install nombre-paquete	Instalar el paquete y sus dependencias.
+Linux · APT	apt list --upgradable	Ver qué paquetes tienen una actualización.
+Linux · APT	sudo apt install --only-upgrade nombre-paquete	Actualizar un paquete ya instalado.
+Linux · APT	sudo apt remove nombre-paquete	Desinstalar el paquete; revisar el resumen antes de confirmar.
