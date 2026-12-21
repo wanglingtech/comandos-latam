@@ -17,6 +17,6 @@ La séptima dirección aportada era un enlace temporal `blob:` del navegador y n
 
 ## Logos e icono
 
-`logos/logo-1.png` a `logos/logo-6.png` son los PNG de `~/Pictures/APP-LOGOS/`, redimensionados a 256 × 256 con ffmpeg. Se muestran en la cabecera y rotan como icono de ventana; en GTK también se actualiza `Icon=` del lanzador local.
+`logos/logo-1.png` a `logos/logo-6.png` son los PNG de `~/Pictures/APP-LOGOS/`, redimensionados a 256 × 256 con ffmpeg. Se muestran en la cabecera y rotan como icono de ventana. En GTK, al abrir la app se elige uno de ellos para el campo `Icon=` del lanzador local; no se reescribe durante la rotación.
 
-Para reemplazarlos, sustituye los archivos conservando su extensión y regenera la edición web con `python3 web/generar.py`.
+Los fondos se reducen a un máximo de 1100 × 800 y se recomprimen para que `index.html` pese menos y la app decodifique menos memoria. Para reemplazarlos, sustituye los archivos conservando su extensión y regenera la edición web con `python3 web/generar.py`.

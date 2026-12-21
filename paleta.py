@@ -2,6 +2,7 @@
 """Buscador local. Los ejemplos se copian como texto, nunca se ejecutan."""
 import json
 import sys
+import time
 import unicodedata
 from pathlib import Path
 
@@ -34,7 +35,12 @@ class Paleta(Gtk.Application):
         arte = Path(__file__).resolve().with_name("arte")
         self.logos = sorted((arte / "logos").glob("*.png"))
         self.imagenes = sorted((arte / "fondos").glob("*.jpg"))
-        self.turno = 0
+        if not self.logos or not self.imagenes:
+            raise RuntimeError("Faltan logos o fondos en arte/")
+        # Dos capas de fondo como máximo: la imagen anterior se libera al rotar.
+        self.turno = int(time.time() // 18) % len(self.logos)
+        self.iconos = [GdkPixbuf.Pixbuf.new_from_file_at_scale(str(p), 64, 64, True)
+                       for p in self.logos]
         estilo = Gtk.CssProvider()
         estilo.load_from_path(str(Path(__file__).with_name("sakura.css")))
         Gtk.StyleContext.add_provider_for_screen(self.ventana.get_screen(), estilo,
@@ -45,15 +51,9 @@ class Paleta(Gtk.Application):
         self.fondos = Gtk.Stack(transition_type=Gtk.StackTransitionType.CROSSFADE,
                                 transition_duration=1200)
         capas.add(self.fondos)
-        for i, imagen in enumerate(self.imagenes):
-            escena = Gtk.Box()
-            proveedor = Gtk.CssProvider()
-            proveedor.load_from_data(f"""* {{
-                background-color: #211c30;
-                background-image: linear-gradient(to right, rgba(27,22,38,.87), rgba(27,22,38,.50)), url("{imagen.as_uri()}");
-                background-size: cover, cover; background-position: center;
-            }}""".encode())
-            escena.get_style_context().add_provider(proveedor, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self.escenas = [Gtk.Box(), Gtk.Box()]
+        self.proveedores = [None, None]
+        for i, escena in enumerate(self.escenas):
             self.fondos.add_named(escena, str(i))
         caja = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=8, margin=14)
         capas.add_overlay(caja)
@@ -61,7 +61,7 @@ class Paleta(Gtk.Application):
         caja.pack_start(titulo, False, False, 0)
         self.logo = Gtk.Image()
         titulo.pack_start(self.logo, False, False, 0)
-        self.mostrar_arte()
+        self.mostrar_arte(actualizar_lanzador=True)
         cabecera = Gtk.Label(label="桜   DevPal LATAM   ·   Paleta de comandos de software", xalign=0)
         cabecera.set_name("sakura")
         titulo.pack_start(cabecera, True, True, 0)
@@ -163,28 +163,49 @@ class Paleta(Gtk.Application):
         caja.show_all()
         return boton
 
-    def mostrar_arte(self):
-        self.fondos.set_visible_child_name(str(self.turno % len(self.imagenes)))
-        icono = self.logos[self.turno % len(self.logos)]
-        self.logo.set_from_pixbuf(GdkPixbuf.Pixbuf.new_from_file_at_scale(str(icono), 64, 64, True))
-        self.ventana.set_icon_from_file(str(icono))
-        # Wayland identifica la ventana mediante su .desktop, además de su icono GTK.
+    def poner_fondo(self, capa, indice):
+        imagen = self.imagenes[indice % len(self.imagenes)]
+        proveedor = Gtk.CssProvider()
+        proveedor.load_from_data(f"""* {{
+            background-color: #211c30;
+            background-image: linear-gradient(to right, rgba(27,22,38,.87), rgba(27,22,38,.50)), url("{imagen.as_uri()}");
+            background-size: cover, cover; background-position: center;
+        }}""".encode())
+        contexto = self.escenas[capa].get_style_context()
+        if self.proveedores[capa] is not None:
+            contexto.remove_provider(self.proveedores[capa])
+        contexto.add_provider(proveedor, Gtk.STYLE_PROVIDER_PRIORITY_APPLICATION)
+        self.proveedores[capa] = proveedor
+
+    def mostrar_arte(self, actualizar_lanzador=False):
+        capa = self.turno % len(self.escenas)
+        self.poner_fondo(capa, self.turno)
+        self.fondos.set_visible_child_name(str(capa))
+        indice = self.turno % len(self.logos)
+        self.logo.set_from_pixbuf(self.iconos[indice])
+        self.ventana.set_icon(self.iconos[indice])
+        if actualizar_lanzador:
+            self.actualizar_lanzador(self.logos[indice])
+
+    def actualizar_lanzador(self, icono):
+        """Fija el icono del lanzador una sola vez por sesión; no lo reescribe al rotar."""
         lanzador = Path(GLib.get_user_data_dir()) / "applications/local.wangling.ComandosLATAM.desktop"
-        if lanzador.is_file():
-            try:
-                contenido = lanzador.read_text()
-                lineas = contenido.splitlines(keepends=True)
-                for i, linea in enumerate(lineas):
-                    if linea.startswith("Icon=") and Path(linea[5:].strip()).parent == icono.parent:
-                        lineas[i] = f"Icon={icono}\n"
-                        nuevo = "".join(lineas)
-                        if nuevo != contenido:
-                            temporal = lanzador.with_suffix(".desktop.tmp")
-                            temporal.write_text(nuevo)
-                            temporal.replace(lanzador)
-                        break
-            except OSError:
-                pass
+        if not lanzador.is_file():
+            return
+        try:
+            contenido = lanzador.read_text()
+            lineas = contenido.splitlines(keepends=True)
+            for i, linea in enumerate(lineas):
+                if linea.startswith("Icon=") and Path(linea[5:].strip()).parent == icono.parent:
+                    lineas[i] = f"Icon={icono}\n"
+                    nuevo = "".join(lineas)
+                    if nuevo != contenido:
+                        temporal = lanzador.with_suffix(".desktop.tmp")
+                        temporal.write_text(nuevo)
+                        temporal.replace(lanzador)
+                    break
+        except OSError:
+            pass
 
     def animacion(self, activa):
         if self.reloj is not None:

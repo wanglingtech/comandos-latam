@@ -52,7 +52,7 @@ header p,header h1{max-width:calc(100% - 70px)}
 const el = id => document.getElementById(id);
 el("animar").checked=!matchMedia("(prefers-reduced-motion: reduce)").matches;
 const arte=JSON.parse(el("arte").textContent), capas=document.querySelectorAll(".fondo");
-let turno=0, reloj;
+let turno=Math.floor(Date.now()/18000)%arte.fondos.length, reloj;
 function mostrarArte(){
   const capa=turno%2;
   capas[capa].style.backgroundImage=`url("${arte.fondos[turno%arte.fondos.length]}")`;

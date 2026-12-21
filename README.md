@@ -10,7 +10,7 @@ Usa los filtros **Angular**, **Ionic**, **React** y otros frameworks para encont
 
 **Categoría** abre un panel desplazable con todas las categorías: escribe parte del nombre para reducir la lista, elige con clic o con las flechas y Enter. El filtro de categorías no altera tu búsqueda de comandos.
 
-**Rotar imágenes** alterna los JPEG de `arte/fondos` y los PNG de `arte/logos` cada 18 segundos mientras la paleta está abierta. El logo aparece en la cabecera y, al rotar, como icono de la ventana o pestaña; en la edición GTK también se actualiza el campo `Icon` del lanzador local. Si COSMIC tarda en refrescar el icono, cierra y vuelve a abrir la app. Desmarca la casilla para dejar el fondo y el logo fijos. La versión web pausa el reloj al ocultar la pestaña y respeta la preferencia de movimiento reducido.
+**Rotar imágenes** alterna los JPEG de `arte/fondos` y los PNG de `arte/logos` cada 18 segundos mientras la paleta está abierta. El logo aparece en la cabecera y, al rotar, como icono de la ventana o pestaña. En la edición GTK, el icono del lanzador se elige una sola vez al abrir la app: así no se reescribe el archivo `.desktop` cada 18 segundos. Desmarca la casilla para dejar el fondo y el logo fijos. La versión web pausa el reloj al ocultar la pestaña y respeta la preferencia de movimiento reducido.
 
 ### Mantener el catálogo
 
@@ -18,3 +18,4 @@ Usa los filtros **Angular**, **Ionic**, **React** y otros frameworks para encont
 - Las recetas originales están en `recetas.tsv`. El generador prioriza las recetas manuales y deduplica por categoría y comando. No edites `catalogo.json` ni `index.html` a mano.
 - Regenera `catalogo.json` con las fuentes indicadas en [FUENTES.md](FUENTES.md) y después ejecuta `python3 web/generar.py` para actualizar `index.html`. Incluye los archivos generados en el mismo commit que sus fuentes.
 - El diseño Sakura usa CSS y un paisaje vectorial decorativo en la cabecera; los fondos y logos son archivos locales incluidos en `arte/` (véase [arte/README.md](arte/README.md)). No descarga imágenes, fuentes ni scripts al abrirse.
+- La edición GTK mantiene como máximo dos fondos decodificados a la vez y reutiliza seis iconos pequeños ya cargados; la web guarda dos capas visibles y pausa la rotación cuando la pestaña está oculta.
