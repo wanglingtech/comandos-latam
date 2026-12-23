@@ -4,12 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="color-scheme" content="dark">
+  <meta name="devpal-version" content="__VERSION__">
   <meta name="description" content="DevPal LATAM · Paleta de comandos de software para desarrolladores. Busca, adapta y copia comandos de Git, GitHub CLI, Copilot, Docker, Flutter, Kubernetes y más.">
   <title>DevPal LATAM · Paleta de comandos de software</title>
   <link id="icono" rel="icon" type="image/png">
   <style>__ESTILOS__</style>
 </head>
 <body>
+  <div id="appSplash" class="app-splash" role="status" aria-live="polite">
+    <div class="app-splash__card">
+      <img id="splashLogo" class="app-splash__logo" alt="">
+      <span class="brand__eyebrow">桜 · DevPal LATAM</span>
+      <h1>Tu próximo comando,<br>más cerca.</h1>
+      <p>Preparando tu paleta de herramientas…</p>
+      <div class="app-splash__progress" role="progressbar" aria-label="Cargando DevPal LATAM"></div>
+    </div>
+  </div>
   <a class="skip-link" href="#buscar">Saltar al buscador</a>
 
   <!-- Capas de fondo rotativo (compatibles con tu generar.py) -->
@@ -58,6 +68,12 @@
                 <span class="switch__track"><span class="switch__thumb"></span></span>
               </label>
             </div>
+            <div class="settings-row">
+              <span>Versión</span>
+              <strong id="versionApp">v__VERSION__</strong>
+            </div>
+            <button id="buscarActualizacion" class="settings-action" type="button">Buscar actualización</button>
+            <a class="settings-link" href="descargas.html">Web, Android APK y escritorio</a>
           </div>
         </details>
 
@@ -218,11 +234,29 @@
         Ejemplos adaptados de <a href="https://github.com/tldr-pages/tldr" target="_blank" rel="noopener">tldr-pages</a>
         (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) y Git · <code>FUENTES.md</code>
       </span>
+      <a class="footer__version" href="descargas.html">DevPal v__VERSION__ · Descargas</a>
     </footer>
   </div>
 
   <!-- Toast de copiado -->
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <dialog id="dialogActualizacion" class="update-dialog" aria-labelledby="updateTitle">
+    <div class="update-dialog__content">
+      <div class="update-dialog__brand">
+        <img id="updateLogo" alt="">
+        <span class="brand__eyebrow">桜 · DevPal LATAM</span>
+      </div>
+      <h2 id="updateTitle">Hay una actualización disponible</h2>
+      <p id="updateDetail"></p>
+      <progress id="updateProgress" max="100" hidden></progress>
+      <p id="updateStatus" role="status" aria-live="polite"></p>
+      <div class="update-dialog__actions">
+        <button id="cancelarActualizacion" class="btn btn--ghost" type="button">Ahora no</button>
+        <button id="confirmarActualizacion" class="btn btn--primary" type="button">Ver actualización</button>
+      </div>
+    </div>
+  </dialog>
 
   <script type="application/json" id="datos">__CATALOGO__</script>
   <script type="application/json" id="arte">__ARTE__</script>

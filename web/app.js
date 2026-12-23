@@ -160,40 +160,70 @@
 
   /* ============ Arte de fondo rotativo ============ */
   const arte = JSON.parse(el('arte').textContent || '{}');
-  const fondos = Array.isArray(arte.fondos) ? arte.fondos : [];
+  const fondos = Array.isArray(arte.fondos)
+    ? { default: Object.fromEntries(arte.fondos.map((src, index) => [String(index), src])) }
+    : (arte.fondos || {});
+  const nombresFondos = [...new Set(Object.values(fondos).flatMap(grupo => Object.keys(grupo || {})))];
   const logos = Array.isArray(arte.logos) ? arte.logos : [];
   const capas = $$('.fondo');
   const reduceMotion = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const splash = el('appSplash');
 
-  let turno = fondos.length ? Math.floor(Date.now() / 18000) % fondos.length : 0;
+  let turno = nombresFondos.length ? Math.floor(Date.now() / 18000) % nombresFondos.length : 0;
   let reloj = null;
+  let resolucionActual = '';
+
+  function elegirResolucion() {
+    if (matchMedia('(max-width: 600px)').matches) return 'mobile';
+    if (matchMedia('(max-width: 1024px)').matches) return 'tablet';
+    return 'desktop';
+  }
 
   function mostrarArte() {
-    if (fondos.length) {
+    if (nombresFondos.length) {
       const capa = turno % 2;
-      capas[capa].style.backgroundImage = `url("${fondos[turno % fondos.length]}")`;
+      const nombre = nombresFondos[turno % nombresFondos.length];
+      const resolucion = elegirResolucion();
+      const src = fondos[resolucion]?.[nombre]
+        || fondos.default?.[nombre]
+        || fondos.desktop?.[nombre]
+        || fondos.tablet?.[nombre]
+        || fondos.mobile?.[nombre];
+      capas[capa].style.backgroundImage = `url("${src}")`;
       capas[capa].classList.add('visible');
       capas[1 - capa].classList.remove('visible');
+      resolucionActual = resolucion;
     }
     if (logos.length) {
       const src = logos[turno % logos.length];
       el('logo').src = src;
       el('icono').href = src;
+      el('splashLogo').src = src;
+      el('updateLogo').src = src;
     }
   }
 
   function cambiarAnimacion() {
     clearInterval(reloj);
-    if (el('animar').checked && !document.hidden && fondos.length > 1) {
+    if (el('animar').checked && !document.hidden && nombresFondos.length > 1) {
       reloj = setInterval(() => { turno++; mostrarArte(); }, 18000);
     }
   }
 
+  window.addEventListener('resize', () => {
+    if (elegirResolucion() !== resolucionActual) mostrarArte();
+  });
   el('animar').checked = !reduceMotion;
   el('animar').onchange = cambiarAnimacion;
   document.addEventListener('visibilitychange', cambiarAnimacion);
   mostrarArte();
   cambiarAnimacion();
+  requestAnimationFrame(() => requestAnimationFrame(() => {
+    setTimeout(() => {
+      splash.classList.add('app-splash--hidden');
+      splash.setAttribute('aria-hidden', 'true');
+    }, 420);
+  }));
 
   // Opacidad del fondo
   const opacidadGuardada = safeStorage.get('devpal:opacidad', 32);
@@ -818,6 +848,172 @@
       cambiarAnimacion();
     }
   });
+
+  /* ============ Versiones y actualizaciones ============ */
+  const VERSION = document.querySelector('meta[name="devpal-version"]')?.content || '0.1.0';
+  const REPO_RELEASES = 'https://github.com/wanglingtech/comandos-latam/releases';
+  const VERSION_API = 'https://api.github.com/repos/wanglingtech/comandos-latam/releases/latest';
+  const actualizarBtn = el('buscarActualizacion');
+  const dialogoActualizacion = el('dialogActualizacion');
+  const barraActualizacion = el('updateProgress');
+  let actualizacionPendiente = null;
+  let plataformaActual = 'web';
+
+  el('versionApp').textContent = `v${VERSION}`;
+
+  function versionEsMayor(candidata, actual) {
+    const analizar = valor => {
+      const match = String(valor).replace(/^v/i, '').match(/^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/);
+      return match && {
+        partes: match.slice(1, 4).map(Number),
+        previa: match[4] || ''
+      };
+    };
+    const nueva = analizar(candidata);
+    const instalada = analizar(actual);
+    if (!nueva || !instalada) return false;
+    for (let i = 0; i < 3; i++) {
+      if (nueva.partes[i] !== instalada.partes[i]) return nueva.partes[i] > instalada.partes[i];
+    }
+    if (!nueva.previa && instalada.previa) return true;
+    if (nueva.previa && !instalada.previa) return false;
+    return nueva.previa.localeCompare(instalada.previa, 'en', { numeric: true }) > 0;
+  }
+
+  async function obtenerRelease() {
+    const respuesta = await fetch(VERSION_API, {
+      cache: 'no-store',
+      signal: AbortSignal.timeout(10000),
+      headers: { Accept: 'application/vnd.github+json' }
+    });
+    if (!respuesta.ok) throw new Error(`GitHub respondió ${respuesta.status}.`);
+    const release = await respuesta.json();
+    return {
+      version: String(release.tag_name || '').replace(/^v/i, ''),
+      notes: release.body || '',
+      url: release.html_url || `${REPO_RELEASES}/latest`,
+      assets: Array.isArray(release.assets) ? release.assets : []
+    };
+  }
+
+  function mostrarActualizacion(candidata, origen) {
+    actualizacionPendiente = { ...candidata, origen };
+    el('updateTitle').textContent = `Disponible DevPal v${candidata.version}`;
+    el('updateDetail').textContent = `Versión instalada: v${VERSION}. ${candidata.notes || 'Incluye mejoras y correcciones.'}`;
+    el('updateStatus').textContent = '¿Deseas descargar e instalar esta versión ahora?';
+    barraActualizacion.hidden = true;
+    barraActualizacion.removeAttribute('value');
+    el('confirmarActualizacion').textContent = origen === 'desktop'
+      ? 'Actualizar ahora'
+      : 'Descargar actualización';
+    if (!dialogoActualizacion.open) dialogoActualizacion.showModal();
+  }
+
+  async function comprobarActualizaciones(manual = false) {
+    if (actualizarBtn) actualizarBtn.disabled = true;
+    try {
+      const tauri = window.__TAURI__;
+      if (tauri?.core?.invoke) {
+        plataformaActual = await tauri.core.invoke('runtime_platform');
+        if (plataformaActual !== 'android') {
+          const update = await tauri.core.invoke('check_update');
+          if (update) {
+            mostrarActualizacion(update, 'desktop');
+            return;
+          }
+          if (manual) mostrarToast('Ya tienes la última versión.');
+          return;
+        }
+      }
+
+      const release = await obtenerRelease();
+      if (release.version && versionEsMayor(release.version, VERSION)) {
+        mostrarActualizacion(release, plataformaActual === 'android' ? 'android' : 'web');
+      } else if (manual) {
+        mostrarToast('Ya tienes la última versión.');
+      }
+    } catch (error) {
+      if (manual) mostrarToast('No se pudo consultar GitHub Releases.', true);
+      else console.info('No se pudo comprobar si hay actualizaciones.', error);
+    } finally {
+      if (actualizarBtn) actualizarBtn.disabled = false;
+    }
+  }
+
+  async function abrirDescargaRelease() {
+    const pendiente = actualizacionPendiente;
+    if (!pendiente) return;
+    let asset;
+    if (pendiente.origen === 'android') {
+      asset = pendiente.assets.find(item => /\.apk$/i.test(item.name));
+    } else if (pendiente.origen === 'web') {
+      asset = pendiente.assets.find(item => /(?:web.*|index)\.html$/i.test(item.name));
+    }
+    const url = asset?.browser_download_url || pendiente.url || `${REPO_RELEASES}/latest`;
+    const tauri = window.__TAURI__;
+    if (tauri?.core?.invoke) {
+      await tauri.core.invoke('open_release_url', { url });
+    } else {
+      const ventana = window.open(url, '_blank', 'noopener');
+      if (!ventana) window.location.assign(url);
+    }
+    el('updateStatus').textContent = pendiente.origen === 'android'
+      ? 'Descarga el APK y confirma la instalación en Android.'
+      : 'Descarga el HTML nuevo y reemplaza la copia anterior.';
+  }
+
+  async function instalarActualizacionEscritorio() {
+    const boton = el('confirmarActualizacion');
+    const estado = el('updateStatus');
+    let dejarDeEscuchar = null;
+    boton.disabled = true;
+    el('cancelarActualizacion').disabled = true;
+    barraActualizacion.hidden = false;
+    estado.textContent = 'Descargando la actualización firmada…';
+    try {
+      const escuchar = window.__TAURI__?.event?.listen;
+      if (escuchar) {
+        dejarDeEscuchar = await escuchar('devpal:update-progress', evento => {
+          const { downloaded, total } = evento.payload;
+          if (Number.isFinite(total) && total > 0) {
+            barraActualizacion.value = Math.min(100, downloaded / total * 100);
+            estado.textContent = `Descargando… ${Math.floor(barraActualizacion.value)}%`;
+          } else {
+            barraActualizacion.removeAttribute('value');
+            estado.textContent = 'Descargando…';
+          }
+        });
+      }
+      await window.__TAURI__.core.invoke('install_update', {
+        version: actualizacionPendiente.version
+      });
+      estado.textContent = 'Actualización instalada. Reiniciando…';
+    } catch (error) {
+      estado.textContent = `No se pudo instalar la actualización: ${error.message || error}`;
+      boton.disabled = false;
+      el('cancelarActualizacion').disabled = false;
+    } finally {
+      if (dejarDeEscuchar) dejarDeEscuchar();
+    }
+  }
+
+  el('cancelarActualizacion').onclick = () => {
+    actualizacionPendiente = null;
+    dialogoActualizacion.close();
+  };
+  el('confirmarActualizacion').onclick = async () => {
+    if (actualizacionPendiente?.origen === 'desktop') {
+      await instalarActualizacionEscritorio();
+      return;
+    }
+    try {
+      await abrirDescargaRelease();
+    } catch (error) {
+      el('updateStatus').textContent = `No se pudo abrir la descarga: ${error.message || error}`;
+    }
+  };
+  actualizarBtn?.addEventListener('click', () => comprobarActualizaciones(true));
+  setTimeout(() => comprobarActualizaciones(), 900);
 
   /* ============ Inicialización ============ */
   listarCategorias();

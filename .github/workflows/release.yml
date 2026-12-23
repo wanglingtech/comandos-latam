@@ -1,0 +1,141 @@
+name: Publicar DevPal LATAM
+
+on:
+  push:
+    tags:
+      - "v*.*.*"
+
+permissions:
+  contents: write
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run build:web
+      - name: Comprobar etiqueta SemVer
+        env:
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
+        run: test "$RELEASE_TAG" = "v$(node -p "require('./package.json').version")"
+      - name: Comprobar claves de firma
+        env:
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          ANDROID_KEY_BASE64: ${{ secrets.ANDROID_KEY_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          test -n "$TAURI_SIGNING_PRIVATE_KEY" || { echo "Configura TAURI_SIGNING_PRIVATE_KEY en los secretos del repositorio."; exit 1; }
+          test -n "$ANDROID_KEY_BASE64" || { echo "Configura ANDROID_KEY_BASE64 en los secretos del repositorio."; exit 1; }
+          test -n "$ANDROID_KEY_ALIAS" || { echo "Configura ANDROID_KEY_ALIAS en los secretos del repositorio."; exit 1; }
+          test -n "$ANDROID_KEY_PASSWORD" || { echo "Configura ANDROID_KEY_PASSWORD en los secretos del repositorio."; exit 1; }
+
+  release:
+    needs: validate
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - platform: ubuntu-22.04
+            mobile: ""
+            args: ""
+          - platform: windows-latest
+            mobile: ""
+            args: ""
+          - platform: ubuntu-22.04
+            mobile: android
+            args: --apk
+    runs-on: ${{ matrix.platform }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependencias de Linux
+        if: runner.os == 'Linux' && matrix.mobile != 'android'
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y libwebkit2gtk-4.1-dev libappindicator3-dev librsvg2-dev patchelf xdg-utils
+
+      - name: Preparar Java y Android SDK
+        if: matrix.mobile == 'android'
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: 21
+
+      - name: Instalar Android SDK y NDK
+        if: matrix.mobile == 'android'
+        uses: android-actions/setup-android@v3
+
+      - name: Instalar NDK requerido
+        if: matrix.mobile == 'android'
+        run: |
+          sdkmanager "ndk;27.2.12479018"
+          echo "ANDROID_NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+          echo "NDK_HOME=$ANDROID_HOME/ndk/27.2.12479018" >> "$GITHUB_ENV"
+
+      - name: Instalar Rust
+        uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.mobile == 'android' && 'aarch64-linux-android,armv7-linux-androideabi,i686-linux-android,x86_64-linux-android' || '' }}
+
+      - run: npm ci
+
+      - name: Inicializar proyecto Android
+        if: matrix.mobile == 'android'
+        run: |
+          if [ ! -f src-tauri/gen/android/settings.gradle ]; then
+            npm run app:android:init
+          fi
+
+      - name: Preparar firma APK
+        if: matrix.mobile == 'android'
+        env:
+          ANDROID_KEY_BASE64: ${{ secrets.ANDROID_KEY_BASE64 }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+        shell: bash
+        run: |
+          test -n "$ANDROID_KEY_BASE64" || { echo "Configura ANDROID_KEY_BASE64 en los secretos del repositorio."; exit 1; }
+          test -n "$ANDROID_KEY_ALIAS" || { echo "Configura ANDROID_KEY_ALIAS en los secretos del repositorio."; exit 1; }
+          test -n "$ANDROID_KEY_PASSWORD" || { echo "Configura ANDROID_KEY_PASSWORD en los secretos del repositorio."; exit 1; }
+          printf '%s' "$ANDROID_KEY_BASE64" | base64 --decode > "$RUNNER_TEMP/devpal-release.jks"
+          {
+            printf 'keyAlias=%s\n' "$ANDROID_KEY_ALIAS"
+            printf 'password=%s\n' "$ANDROID_KEY_PASSWORD"
+            printf 'storeFile=%s\n' "$RUNNER_TEMP/devpal-release.jks"
+          } > src-tauri/gen/android/keystore.properties
+
+      - name: Compilar y publicar release
+        uses: tauri-apps/tauri-action@v1
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAURI_SIGNING_PRIVATE_KEY: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY }}
+          TAURI_SIGNING_PRIVATE_KEY_PASSWORD: ${{ secrets.TAURI_SIGNING_PRIVATE_KEY_PASSWORD }}
+        with:
+          tagName: v__VERSION__
+          releaseName: DevPal LATAM v__VERSION__
+          releaseBody: Instaladores y notas de la versión de DevPal LATAM.
+          generateReleaseNotes: true
+          mobile: ${{ matrix.mobile }}
+          args: ${{ matrix.args }}
+
+      - name: Publicar edición Web offline
+        if: runner.os == 'Linux' && matrix.mobile == ''
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          RELEASE_TAG: ${{ github.ref_name }}
+        shell: bash
+        run: gh release upload "$RELEASE_TAG" index.html descargas.html --clobber

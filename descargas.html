@@ -1,0 +1,226 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="devpal-version" content="0.1.0">
+  <link rel="icon" href="data:,">
+  <title>DevPal LATAM · Descargas</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      font: 16px/1.5 system-ui, sans-serif;
+      color: #fff6fd;
+      background: #100c19;
+      --accent: #ffabd0;
+      --panel: #211a2d;
+      --border: #51455e;
+      --muted: #c8b9cf;
+    }
+    * { box-sizing: border-box; }
+    body {
+      min-height: 100vh;
+      margin: 0;
+      padding: clamp(18px, 5vw, 56px);
+      background:
+        radial-gradient(ellipse at 50% 0, rgba(117, 61, 105, .38), transparent 62%),
+        #100c19;
+    }
+    main { width: min(940px, 100%); margin: 0 auto; }
+    header { margin-bottom: 30px; }
+    .eyebrow { color: var(--accent); font-size: .78rem; font-weight: 800; letter-spacing: .16em; }
+    h1 { margin: 6px 0; font-size: clamp(1.7rem, 5vw, 2.8rem); line-height: 1.15; }
+    .intro, #releaseStatus { color: var(--muted); }
+    .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 230px), 1fr)); gap: 14px; }
+    .card {
+      display: flex;
+      min-height: 190px;
+      flex-direction: column;
+      align-items: flex-start;
+      padding: 20px;
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(43, 35, 58, .96), rgba(25, 20, 35, .97));
+      box-shadow: 0 12px 30px rgba(0, 0, 0, .22);
+    }
+    .card h2 { margin: 0 0 6px; font-size: 1.1rem; }
+    .card p { margin: 0 0 18px; color: var(--muted); font-size: .9rem; }
+    .card a, button {
+      margin-top: auto;
+      padding: 9px 14px;
+      border: 1px solid var(--accent);
+      border-radius: 10px;
+      background: rgba(255, 171, 208, .12);
+      color: #fff6fd;
+      font: inherit;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+    }
+    .card a:hover, button:hover { background: rgba(255, 171, 208, .23); }
+    .card a[aria-disabled="true"] { opacity: .55; cursor: not-allowed; }
+    #releaseStatus { min-height: 1.5em; margin: 20px 0; }
+    footer { margin-top: 26px; }
+    footer a { color: var(--accent); }
+    @media (max-width: 520px) {
+      .cards { grid-template-columns: 1fr; }
+      .card { min-height: 160px; }
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="eyebrow" href="index.html">桜 · DEVPAL LATAM</a>
+      <h1>Elige cómo usar DevPal</h1>
+      <p class="intro">La web funciona sin conexión. Las apps nativas comparten el mismo catálogo y reciben versiones firmadas.</p>
+    </header>
+
+    <section class="cards" aria-label="Modos de apertura">
+      <article class="card">
+        <h2>Web offline</h2>
+        <p>Abre la paleta autónoma en el navegador, sin instalar nada.</p>
+        <a href="index.html">Abrir la versión web</a>
+      </article>
+      <article class="card">
+        <h2>Android · APK</h2>
+        <p>Instala la app; Android solicitará autorización para instalar y actualizar el APK.</p>
+        <a id="androidLink" href="https://github.com/wanglingtech/comandos-latam/releases/latest" aria-disabled="true">Buscando APK…</a>
+      </article>
+      <article class="card">
+        <h2>Windows · EXE</h2>
+        <p>Instalador de escritorio para Windows; las actualizaciones se firman.</p>
+        <a id="windowsLink" href="https://github.com/wanglingtech/comandos-latam/releases/latest" aria-disabled="true">Buscando instalador…</a>
+      </article>
+      <article class="card">
+        <h2>Linux · AppImage</h2>
+        <p>AppImage para distribuciones Linux como Pop!_OS; alternativa DEB en Releases.</p>
+        <a id="linuxLink" href="https://github.com/wanglingtech/comandos-latam/releases/latest" aria-disabled="true">Buscando AppImage…</a>
+      </article>
+    </section>
+
+    <p id="releaseStatus" role="status" aria-live="polite">Consultando la última versión publicada…</p>
+    <footer>
+      <a href="https://github.com/wanglingtech/comandos-latam/releases/latest">Ver versiones, cambios y todas las descargas</a>
+      <span> · Versión web v0.1.0</span>
+    </footer>
+  </main>
+  <script>
+    (() => {
+      const releaseApi = 'https://api.github.com/repos/wanglingtech/comandos-latam/releases/latest';
+      const releasePage = 'https://github.com/wanglingtech/comandos-latam/releases/latest';
+      const status = document.getElementById('releaseStatus');
+      const linkIds = ['androidLink', 'windowsLink', 'linuxLink'];
+      const appNativa = Boolean(window.__TAURI__?.core?.invoke);
+      let instalada = null;
+
+      function versionEsMayor(candidata, actual) {
+        const analizar = valor => {
+          const match = String(valor).replace(/^v/i, '').match(/^(\d+)\.(\d+)\.(\d+)(?:-([0-9A-Za-z.-]+))?(?:\+[0-9A-Za-z.-]+)?$/);
+          return match && { partes: match.slice(1, 4).map(Number), previa: match[4] || '' };
+        };
+        const nueva = analizar(candidata);
+        const actualInstalada = analizar(actual);
+        if (!nueva || !actualInstalada) return false;
+        for (let i = 0; i < 3; i++) {
+          if (nueva.partes[i] !== actualInstalada.partes[i]) return nueva.partes[i] > actualInstalada.partes[i];
+        }
+        if (!nueva.previa && actualInstalada.previa) return true;
+        if (nueva.previa && !actualInstalada.previa) return false;
+        return nueva.previa.localeCompare(actualInstalada.previa, 'en', { numeric: true }) > 0;
+      }
+
+      function desactivarEnlace(link, texto) {
+        link.removeAttribute('href');
+        link.setAttribute('aria-disabled', 'true');
+        link.textContent = texto;
+      }
+
+      async function obtenerInstalacion() {
+        const invoke = window.__TAURI__?.core?.invoke;
+        if (!invoke) return { platform: 'web', version: document.querySelector('meta[name="devpal-version"]').content };
+        const [platform, version] = await Promise.all([
+          invoke('runtime_platform'),
+          invoke('app_version')
+        ]);
+        return { platform, version };
+      }
+
+      document.addEventListener('click', event => {
+        const enlace = event.target.closest('a[href]');
+        if (!enlace || !window.__TAURI__?.core?.invoke) return;
+        const url = new URL(enlace.href);
+        if (url.hostname !== 'github.com' || !url.pathname.includes('/releases/')) return;
+        event.preventDefault();
+        window.__TAURI__.core.invoke('open_release_url', { url: url.href })
+          .catch(error => {
+            status.textContent = `No se pudo abrir GitHub Releases: ${error.message || error}`;
+          });
+      });
+
+      async function cargarDescargas() {
+        try {
+          instalada = await obtenerInstalacion();
+          const response = await fetch(releaseApi, {
+            cache: 'no-store',
+            signal: AbortSignal.timeout(10000),
+            headers: { Accept: 'application/vnd.github+json' }
+          });
+          if (!response.ok) throw new Error(`GitHub respondió ${response.status}.`);
+          const release = await response.json();
+          const assets = Array.isArray(release.assets) ? release.assets : [];
+          const buscar = patron => assets.find(asset => patron.test(asset.name));
+          const enlaces = [
+            ['androidLink', buscar(/\.apk$/i), 'Descargar APK'],
+            ['windowsLink', buscar(/\.exe$/i), 'Descargar instalador EXE'],
+            ['linuxLink', buscar(/\.AppImage$/i), 'Descargar AppImage']
+          ];
+          for (const [id, asset, texto] of enlaces) {
+            const link = document.getElementById(id);
+            const platformId = id === 'androidLink' ? 'android' : id === 'windowsLink' ? 'windows' : 'linux';
+            const esEstaInstalacion = instalada.platform === platformId;
+            if (esEstaInstalacion && release.version && !versionEsMayor(release.version, instalada.version)) {
+              desactivarEnlace(link, `Ya instalada · v${instalada.version}`);
+              continue;
+            }
+            link.href = asset?.browser_download_url || release.html_url || releasePage;
+            link.textContent = esEstaInstalacion
+              ? `Descargar actualización v${release.version}`
+              : asset ? texto : 'Ver en Releases';
+            link.removeAttribute('aria-disabled');
+          }
+          status.textContent = `Última versión: ${release.tag_name || 'sin etiqueta'}${release.name ? ` · ${release.name}` : ''}.`;
+        } catch (error) {
+          status.textContent = instalada?.platform !== 'web' && instalada
+            ? `No se pudo verificar la actualización instalada v${instalada.version}. Conéctate antes de descargar otra versión.`
+            : appNativa
+              ? 'No se pudo comprobar qué versión está instalada; las descargas están desactivadas por seguridad.'
+              : 'No se pudo consultar el release. Puedes revisar las descargas desde GitHub.';
+          console.info('No se pudieron cargar las descargas de DevPal LATAM.', error);
+          for (const id of linkIds) {
+            const link = document.getElementById(id);
+            const platformId = id === 'androidLink' ? 'android' : id === 'windowsLink' ? 'windows' : 'linux';
+            if (appNativa && !instalada) {
+              desactivarEnlace(link, 'No se pudo verificar');
+              continue;
+            }
+            if (instalada?.platform === platformId) {
+              desactivarEnlace(link, `Verificar instalación · v${instalada.version}`);
+              continue;
+            }
+            link.href = releasePage;
+            link.textContent = 'Abrir Releases';
+            link.removeAttribute('aria-disabled');
+          }
+        }
+      }
+
+      for (const id of linkIds) {
+        desactivarEnlace(document.getElementById(id), 'Comprobando versión…');
+      }
+      cargarDescargas();
+    })();
+  </script>
+</body>
+</html>

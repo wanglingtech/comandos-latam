@@ -1,0 +1,7 @@
+{
+  "$schema": "../gen/schemas/desktop-schema.json",
+  "identifier": "default",
+  "description": "Permite a DevPal comprobar versiones, mostrar actualizaciones y abrir descargas.",
+  "windows": ["main"],
+  "permissions": ["core:default", "core:event:default", "opener:default"]
+}
