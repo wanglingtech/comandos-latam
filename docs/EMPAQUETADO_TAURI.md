@@ -56,7 +56,7 @@ base64 < release.jks | tr -d '\n'
 
 Guarda el resultado de Base64, sin comillas ni texto extra, como `ANDROID_KEY_BASE64`; configura también `ANDROID_KEY_ALIAS` y `ANDROID_KEY_PASSWORD` en los secretos del entorno de compilación. La compilación automatizada escribe `keystore.properties` y decodifica el archivo temporalmente. No subas el keystore, sus contraseñas ni `keystore.properties` al repositorio.
 
-Para que Android instale el APK nuevo como actualización, conserva el mismo `identifier`/`applicationId` y la misma clave, y aumenta el `versionCode` respecto de la versión instalada. Conserva una copia segura de la clave: perderla impide publicar actualizaciones compatibles para esa instalación.
+Para que Android instale el APK nuevo como actualización, conserva el mismo `identifier`/`applicationId` y la misma clave, incrementa la versión SemVer del proyecto y verifica que el `versionCode` generado sea mayor que el de la versión instalada. Si administras `bundle.android.versionCode` explícitamente, increméntalo en cada publicación. Conserva una copia segura de la clave: perderla impide publicar actualizaciones compatibles para esa instalación.
 
 ## 5. Firmar el actualizador de escritorio
 
@@ -74,7 +74,7 @@ Usa una matriz de runners que compile cada sistema de forma nativa y añade el r
 
 Configura en GitHub los secretos requeridos por los trabajos que habilites: `TAURI_SIGNING_PRIVATE_KEY`, los secretos Android y, para macOS distribuible, las credenciales de firma/notarización de Apple que requiera el proceso elegido. El workflow de este repositorio construye Linux, Windows, macOS y Android; el DMG actual no está firmado ni notarizado por Apple.
 
-Publica una versión nueva con una etiqueta SemVer `vX.Y.Z` que coincida con las versiones del proyecto. Cada APK que deba instalarse sobre una versión previa también necesita un `versionCode` mayor. No reutilices una etiqueta o una versión ya publicada para reemplazar un instalador y esperar que Android lo acepte como actualización.
+Publica una versión nueva con una etiqueta SemVer `vX.Y.Z` que coincida con las versiones del proyecto (`package.json` y `src-tauri/Cargo.toml`). Cada APK que deba instalarse sobre una versión previa también necesita un `versionCode` mayor. No reutilices una etiqueta o una versión ya publicada para reemplazar un instalador y esperar que Android lo acepte como actualización.
 
 ## Referencias
 
