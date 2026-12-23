@@ -39,7 +39,7 @@
   },
   "plugins": {
     "updater": {
-      "pubkey": "untrusted comment: minisign public key: 53A660948E98DBE3\nRWTj25iOlGCmU2MMiwk5SxG239bvstkAcuZ12qPadkyCYTzYn9++3W0r",
+      "pubkey": "dW50cnVzdGVkIGNvbW1lbnQ6IG1pbmlzaWduIHB1YmxpYyBrZXk6IDUzQTY2MDk0OEU5OERCRTMKUldUajI1aU9sR0NtVTJNTWl3azVTeEcyMzlidnN0a0FjdVoxMnFQYWRreUNZVHpZbjkrKzNXMHIK",
       "endpoints": [
         "https://github.com/wanglingtech/comandos-latam/releases/latest/download/latest.json"
       ],
