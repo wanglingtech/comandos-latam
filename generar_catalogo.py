@@ -11,8 +11,13 @@ from zipfile import ZipFile
 ROOT = Path(__file__).resolve().parent
 CATEGORIES = {
     "Git": "git gitk scalar",
-    "Flutter": "flutter", "Dart": "dart", "Docker": "docker",
-    "GitHub CLI": "gh", "Android / ADB": "adb", "Kubernetes": "kubectl",
+    "Flutter": "flutter", "Dart": "dart", "Docker": "docker podman",
+    "GitHub CLI": "gh", "Android / ADB": "adb",
+    "Kubernetes": "kubectl helm",
+    "AWS CLI": "aws", "Google Cloud CLI": "gcloud", "Terraform": "terraform",
+    "Ansible": "ansible",
+    "SQLite": "sqlite3", "MySQL / MariaDB": "mysql mysqldump mariadb",
+    "Redis": "redis",
     "Python": "python python3 pip pip3 pipenv uv pytest pyenv ruff",
     "Node.js / TypeScript": "node yarn bun deno tsc",
     "Paquetes · npm": "npm", "Paquetes · pnpm": "pnpm", "Paquetes · npx": "npx",

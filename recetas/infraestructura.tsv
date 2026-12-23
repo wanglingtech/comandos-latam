@@ -1,0 +1,77 @@
+AWS CLI	aws sts get-caller-identity	Mostrar la identidad de la cuenta y el rol activos sin cambiar recursos.
+AWS CLI	aws configure list	Ver qué perfiles y fuentes de configuración utiliza AWS CLI; no muestra valores secretos.
+AWS CLI	aws s3 ls	Listar los buckets accesibles con el perfil activo.
+AWS CLI	aws s3 ls s3://nombre-bucket/ruta/	Listar objetos de una ruta S3; sustituye el bucket y la ruta.
+AWS CLI	aws s3 sync ./dist s3://nombre-bucket/sitio/ --dryrun	Previsualizar una sincronización local a S3 sin copiar ni borrar archivos.
+AWS CLI	aws ec2 describe-instances --output table	Consultar instancias EC2 visibles en la región seleccionada.
+AWS CLI	aws logs tail /aws/lambda/nombre-funcion --since 1h --follow	Seguir los registros recientes de una función Lambda.
+Google Cloud CLI	gcloud auth list	Mostrar las cuentas autenticadas en gcloud.
+Google Cloud CLI	gcloud config list	Consultar el proyecto, la cuenta y la región configurados.
+Google Cloud CLI	gcloud projects list	Listar proyectos visibles para la cuenta activa.
+Google Cloud CLI	gcloud compute instances list	Listar máquinas virtuales del proyecto y la región configurados.
+Google Cloud CLI	gcloud storage ls	Mostrar buckets de Cloud Storage accesibles en el proyecto activo.
+Terraform	terraform init	Inicializar el directorio y descargar los proveedores declarados.
+Terraform	terraform fmt -check -recursive	Comprobar el formato de los archivos Terraform sin modificarlos.
+Terraform	terraform validate	Validar la configuración inicializada sin aplicarla.
+Terraform	terraform plan	Previsualizar cambios propuestos antes de modificar infraestructura.
+Terraform	terraform plan -out=plan.tfplan	Guardar el plan para revisarlo y aplicarlo explícitamente después.
+Terraform	terraform show	Mostrar el plan guardado o el estado actual en formato legible.
+Terraform	terraform output	Listar las salidas públicas del estado; evita compartir valores sensibles.
+Terraform	terraform workspace list	Consultar los espacios de trabajo disponibles.
+Terraform	terraform apply plan.tfplan	Aplicar el plan guardado; modifica recursos y debe revisarse el destino antes de ejecutarlo.
+Kubernetes	kubectl config current-context	Mostrar el clúster y contexto que recibirán los comandos.
+Kubernetes	kubectl config get-contexts	Listar contextos configurados sin cambiar de clúster.
+Kubernetes	kubectl get namespaces	Listar espacios de nombres del contexto activo.
+Kubernetes	kubectl get pods -A	Listar pods de todos los espacios de nombres.
+Kubernetes	kubectl get deployments -A	Listar despliegues de todos los espacios de nombres.
+Kubernetes	kubectl describe pod nombre-pod -n nombre-namespace	Consultar eventos y detalles de un pod concreto.
+Kubernetes	kubectl logs nombre-pod -n nombre-namespace --all-containers=true	Leer los registros de todos los contenedores de un pod.
+Kubernetes	kubectl logs nombre-pod -n nombre-namespace --previous	Leer los registros del contenedor anterior si se reinició.
+Kubernetes	kubectl rollout status deployment/nombre -n nombre-namespace	Esperar y comprobar el estado de una actualización.
+Kubernetes	kubectl diff -f manifiestos/	Comparar manifiestos con el clúster sin aplicar cambios.
+Kubernetes	kubectl apply --dry-run=server -f manifiesto.yaml	Validar un manifiesto con el servidor sin guardar cambios.
+Kubernetes	kubectl apply -f manifiesto.yaml	Aplicar el manifiesto al clúster activo; verifica contexto y espacio de nombres antes.
+Ansible	ansible --version	Consultar la versión y rutas de configuración de Ansible.
+Ansible	ansible-inventory -i inventario.ini --graph	Visualizar grupos y equipos del inventario sin conectarse a ellos.
+Ansible	ansible-inventory -i inventario.ini --list	Validar y mostrar el inventario procesado.
+Ansible	ansible all -i inventario.ini -m ping	Comprobar conectividad con los equipos del inventario usando el módulo Ansible ping.
+Ansible	ansible-playbook -i inventario.ini sitio.yml --syntax-check	Comprobar la sintaxis del playbook sin ejecutarlo.
+Ansible	ansible-playbook -i inventario.ini sitio.yml --check --diff	Simular un playbook y mostrar diferencias cuando los módulos lo admiten.
+Ansible	ansible-galaxy collection list	Listar las colecciones Ansible instaladas en el entorno actual.
+Docker	docker image ls	Listar imágenes locales de Docker.
+Docker	docker inspect nombre-contenedor	Consultar configuración y estado detallado de un contenedor.
+Docker	docker stats --no-stream	Mostrar una instantánea del uso de recursos de los contenedores activos.
+Docker	docker compose config --quiet	Validar el archivo Compose sin iniciar servicios.
+Docker	docker compose ps	Listar servicios y contenedores del proyecto Compose actual.
+Docker	docker compose exec servicio sh	Abrir una shell en un servicio en ejecución; algunos contenedores no incluyen sh.
+SQLite	sqlite3 base.sqlite ".tables"	Listar las tablas de una base SQLite desde la terminal.
+SQLite	sqlite3 base.sqlite ".schema"	Mostrar el esquema de la base sin alterar sus datos.
+SQLite	sqlite3 base.sqlite "SELECT name FROM sqlite_master WHERE type='table' ORDER BY name;"	Listar tablas con una consulta SQL.
+SQLite	sqlite3 -readonly base.sqlite "SELECT * FROM nombre_tabla LIMIT 10;"	Consultar hasta diez filas abriendo la base en modo de solo lectura.
+SQLite	sqlite3 base.sqlite ".backup respaldo.sqlite"	Crear una copia consistente de la base con el comando integrado .backup.
+MySQL / MariaDB	mysql -h servidor -u usuario -p	Conectarse e introducir la contraseña de forma interactiva, sin ponerla en el comando.
+MySQL / MariaDB	mysqladmin -h servidor -u usuario -p ping	Comprobar si el servidor responde; solicitará la contraseña de forma interactiva.
+MySQL / MariaDB	mysqldump --single-transaction --routines --triggers -h servidor -u usuario -p nombre_base > respaldo.sql	Exportar la base a un archivo; la cuenta debe tener permisos de lectura.
+MySQL / MariaDB	mysql -h servidor -u usuario -p nombre_base < respaldo.sql	Importar un volcado y modificar la base indicada; confirma el destino antes de ejecutarlo.
+MySQL / MariaDB	mariadb --version	Consultar la versión del cliente MariaDB.
+Redis	redis-cli ping	Comprobar si el servidor Redis responde.
+Redis	redis-cli INFO server	Consultar versión y datos generales del servidor Redis.
+Redis	redis-cli INFO memory	Revisar el uso de memoria reportado por Redis.
+Redis	redis-cli --scan --pattern 'prefijo:*'	Recorrer claves que coinciden con el patrón sin bloquear el servidor como KEYS.
+Windows · PowerShell	Get-Location	Mostrar la ruta actual en PowerShell.
+Windows · PowerShell	Get-ChildItem -Force	Listar archivos y elementos ocultos.
+Windows · PowerShell	Get-Command nombre	Consultar la ruta y el tipo de un comando disponible.
+Windows · PowerShell	Get-Help Get-ChildItem -Examples	Mostrar ejemplos de ayuda del comando indicado.
+Windows · PowerShell	Test-Path .\archivo.txt	Comprobar si existe un archivo o una carpeta.
+Windows · PowerShell	Get-Content .\archivo.log -Tail 50	Leer las últimas 50 líneas de un archivo de registro.
+Windows · PowerShell	Select-String -Path .\*.log -Pattern "texto"	Buscar texto en registros y mostrar las coincidencias.
+Windows · PowerShell	Get-NetAdapter	Consultar el estado de los adaptadores de red locales.
+Windows · PowerShell	Get-NetIPAddress	Mostrar las direcciones IP configuradas localmente.
+Linux · DNF	dnf search nombre-paquete	Buscar un paquete en Fedora y otras distribuciones compatibles con DNF.
+Linux · DNF	dnf info nombre-paquete	Consultar información de un paquete disponible en DNF.
+Linux · DNF	sudo dnf install nombre-paquete	Instalar un paquete; revisar la transacción antes de confirmarla.
+Linux · DNF	dnf list --installed	Listar paquetes instalados con DNF.
+Linux · Pacman	pacman -Ss nombre-paquete	Buscar un paquete en los repositorios configurados de Arch Linux.
+Linux · Pacman	pacman -Si nombre-paquete	Consultar detalles de un paquete disponible.
+Linux · Pacman	pacman -Q	Mostrar los paquetes instalados.
+Linux · Pacman	sudo pacman -S nombre-paquete	Instalar un paquete; revisar la lista de cambios antes de confirmar.
