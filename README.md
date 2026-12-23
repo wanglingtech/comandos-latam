@@ -2,6 +2,17 @@
 
 Paleta offline en español para buscar comandos por tarea, leer qué hacen y adaptar los ejemplos antes de copiarlos. Incluye Git, JavaScript, TypeScript, Python, Docker, Kubernetes, AWS, Google Cloud, Terraform, Ansible y bases de datos como PostgreSQL, SQLite, MySQL/MariaDB y Redis, además de frameworks y gestores de paquetes de Linux, Windows, macOS y Termux. Las recetas indican el entorno al que pertenecen: consulta desde cualquier sistema, pega solo en la herramienta correspondiente.
 
+## Documentación del proyecto
+
+- [Índice de documentación](docs/markdown/README.md)
+- [Empaquetado, firmas y releases multiplataforma](docs/markdown/01-empaquetado-y-releases.md)
+- [Arquitectura y flujo de actualización](docs/markdown/02-arquitectura-y-funcionamiento.md)
+- [Mantenimiento y próximos pasos](docs/markdown/03-mantenimiento-y-mejoras.md)
+- [Licencia y alcance de los derechos](docs/markdown/04-licencia-y-derechos.md)
+- [Licencia propietaria](LICENSE)
+
+El código y la documentación originales se publican bajo los términos de la licencia propietaria de este repositorio. Los componentes, comandos, marcas e imágenes de terceros conservan sus propios derechos y licencias; consulta también [la nota sobre el arte](arte/README.md).
+
 **Windows, macOS, Linux y Android:** descarga el repositorio como ZIP desde GitHub, extráelo y abre `index.html` en un navegador moderno. Es un único archivo autónomo, sin servidor, instalación ni conexión. En Android usa «Abrir con» un navegador que admita archivos HTML locales. Elige una categoría, busca por tarea y selecciona cualquier fila: el comando aparece en el editor para copiarlo con el botón o Enter. Puedes editarlo y restaurar el original. Si el navegador bloquea el portapapeles, el texto queda seleccionado para copiarlo manualmente.
 
 **Aplicación de escritorio en Linux:** con Python 3, PyGObject y GTK 3 instalados, ejecuta `./paleta.py`. Muestra una pantalla de inicio y actualización, y después abre el `index.html` actualizado en el navegador predeterminado. En la instalación original de COSMIC también aparece como *DevPal LATAM* con el atajo **Ctrl+Alt+K**.
