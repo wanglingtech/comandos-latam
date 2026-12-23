@@ -1,49 +1,134 @@
-# 桜 DevPal LATAM · Paleta de comandos de software
+<p align="center">
+  <img src="arte/logos/logo-2.png" width="190" alt="Logo de DevPal LATAM">
+</p>
 
-Paleta offline en español para buscar comandos por tarea, leer qué hacen y adaptar los ejemplos antes de copiarlos. Incluye Git, JavaScript, TypeScript, Python, Docker, Kubernetes, AWS, Google Cloud, Terraform, Ansible y bases de datos como PostgreSQL, SQLite, MySQL/MariaDB y Redis, además de frameworks y gestores de paquetes de Linux, Windows, macOS y Termux. Las recetas indican el entorno al que pertenecen: consulta desde cualquier sistema, pega solo en la herramienta correspondiente.
+<h1 align="center">桜 DevPal LATAM</h1>
 
-## Documentación del proyecto
+<p align="center">
+  <strong>Tu paleta de comandos, lista para acompañarte en cada proyecto.</strong><br>
+  Busca, entiende, adapta y copia comandos de desarrollo en español, incluso sin conexión.
+</p>
 
-- [Índice de documentación](docs/markdown/README.md)
-- [Empaquetado, firmas y releases multiplataforma](docs/markdown/01-empaquetado-y-releases.md)
-- [Arquitectura y flujo de actualización](docs/markdown/02-arquitectura-y-funcionamiento.md)
-- [Mantenimiento y próximos pasos](docs/markdown/03-mantenimiento-y-mejoras.md)
-- [Licencia y alcance de los derechos](docs/markdown/04-licencia-y-derechos.md)
-- [Licencia propietaria](LICENSE)
+<p align="center">
+  <a href="https://github.com/wanglingtech/comandos-latam/releases/latest">
+    <img src="https://img.shields.io/github/v/release/wanglingtech/comandos-latam?style=for-the-badge&color=bd1748" alt="Última versión publicada">
+  </a>
+  <img src="https://img.shields.io/badge/Tauri-2-24C8DB?style=for-the-badge" alt="Desarrollada con Tauri 2">
+  <img src="https://img.shields.io/badge/Modo-offline-7B2CBF?style=for-the-badge" alt="Disponible sin conexión">
+</p>
 
-El código y la documentación originales se publican bajo los términos de la licencia propietaria de este repositorio. Los componentes, comandos, marcas e imágenes de terceros conservan sus propios derechos y licencias; consulta también [la nota sobre el arte](arte/README.md).
+<p align="center">
+  <a href="https://github.com/wanglingtech/comandos-latam/releases/latest"><strong>⬇ Descargar última versión</strong></a>
+  · <a href="docs/markdown/README.md"><strong>📚 Ver documentación</strong></a>
+  · <a href="index.html"><strong>🚀 Abrir versión web</strong></a>
+</p>
 
-**Windows, macOS, Linux y Android:** descarga el repositorio como ZIP desde GitHub, extráelo y abre `index.html` en un navegador moderno. Es un único archivo autónomo, sin servidor, instalación ni conexión. En Android usa «Abrir con» un navegador que admita archivos HTML locales. Elige una categoría, busca por tarea y selecciona cualquier fila: el comando aparece en el editor para copiarlo con el botón o Enter. Puedes editarlo y restaurar el original. Si el navegador bloquea el portapapeles, el texto queda seleccionado para copiarlo manualmente.
+<p align="center">
+  <img src="arte/logos/logo-1.png" width="82" alt="Variante de logo DevPal LATAM 1">
+  <img src="arte/logos/logo-3.png" width="82" alt="Variante de logo DevPal LATAM 3">
+  <img src="arte/logos/logo-4.png" width="82" alt="Variante de logo DevPal LATAM 4">
+  <img src="arte/logos/logo-5.png" width="82" alt="Variante de logo DevPal LATAM 5">
+  <img src="arte/logos/logo-6.png" width="82" alt="Variante de logo DevPal LATAM 6">
+</p>
 
-**Aplicación de escritorio en Linux:** con Python 3, PyGObject y GTK 3 instalados, ejecuta `./paleta.py`. Muestra una pantalla de inicio y actualización, y después abre el `index.html` actualizado en el navegador predeterminado. En la instalación original de COSMIC también aparece como *DevPal LATAM* con el atajo **Ctrl+Alt+K**.
+---
 
-Al iniciar desde un clon Git limpio, el lanzador comprueba `origin/main` y aplica solo avances rápidos; nunca sobrescribe cambios locales ni resuelve divergencias automáticamente. Si no hay Git, remoto, conexión o autenticación, abre la copia local e informa el motivo. Para instalar esta función por primera vez, ejecuta `git pull --ff-only origin main` desde la carpeta del clon; después comprueba cambios en cada inicio.
+## Conoce DevPal LATAM
 
-### Aplicaciones web, Android y escritorio
+DevPal LATAM es una paleta offline en español para buscar comandos por tarea, entender para qué sirven y adaptar los ejemplos antes de copiarlos. Reúne herramientas y frameworks de desarrollo en una interfaz rápida, accesible y preparada para crecer.
 
-La app Tauri 2 reutiliza la misma interfaz y catálogo en Web, Android y escritorio Windows/Linux. Muestra una pantalla de inicio con el logo y confirma antes de actualizar. Instala Node.js 22, Rust y las dependencias del sistema indicadas por [Tauri](https://v2.tauri.app/start/prerequisites/), y ejecuta `npm ci`; después usa `npm run build:web`, `npm run app:dev` o `npm run app:build`. Crear bundles de escritorio firmados requiere la clave local del actualizador. En Android, ejecuta primero `npm run app:android:init` y luego `npm run app:android:apk`; sin keystore de firma, el APK local se genera sin firmar y no es instalable. Los paquetes de escritorio incluyen NSIS para Windows y AppImage/DEB para Linux.
+El catálogo incluye Git y GitHub, JavaScript, TypeScript, Python, Docker, Kubernetes, AWS, Google Cloud, Terraform, Ansible, PostgreSQL, SQLite, MySQL/MariaDB, Redis y más. Las recetas indican el entorno al que pertenecen: puedes consultar desde cualquier sistema y ejecutar el comando en la herramienta correspondiente.
 
-La app compara SemVer antes de ofrecer una actualización; si la misma versión o una más nueva ya está instalada, no vuelve a ofrecer su instalador. Windows y Linux AppImage usan el actualizador firmado; DEB se actualiza descargando e instalando la versión publicada. Android abre el APK nuevo para que el instalador del sistema actualice la app existente, no cree otra: conserva el mismo identificador y firma el APK con el mismo keystore en cada release. La Web informa la versión y permite descargar el HTML actualizado, que debe reemplazar la copia local.
+## Lo que puedes hacer
 
-Cada publicación se inicia al subir una etiqueta SemVer `vX.Y.Z`. Antes, sincroniza la versión de `package.json` y `src-tauri/Cargo.toml` (por ejemplo, con `npm version patch --no-git-tag-version` y el mismo cambio en Cargo.toml); Tauri lee la versión desde `package.json`. El workflow `.github/workflows/release.yml` valida la etiqueta, construye los paquetes, firma el actualizador de escritorio y los publica en GitHub Releases. Configura en los secretos del repositorio `TAURI_SIGNING_PRIVATE_KEY` (el contenido de `~/.tauri/devpal-latam.key`); configura `TAURI_SIGNING_PRIVATE_KEY_PASSWORD` solo si la clave privada se creó con una contraseña no vacía. El campo `plugins.updater.pubkey` debe coincidir con el contenido Base64 de `~/.tauri/devpal-latam.key.pub`. Conserva la clave privada fuera de GitHub y del repositorio. Para Android, configura además `ANDROID_KEY_BASE64`, `ANDROID_KEY_ALIAS` y `ANDROID_KEY_PASSWORD`. La clave Android debe conservarse entre releases para permitir actualizar la misma instalación. Sin esos secretos, el workflow Android no puede generar un APK instalable y firmado.
+- **Encontrar comandos rápido:** busca por tarea o filtra el catálogo por categoría.
+- **Probar antes de usar:** selecciona una receta para abrirla en el editor, adaptarla y restaurar el ejemplo original.
+- **Copiar con facilidad:** usa el botón de copia o Enter; si el navegador bloquea el portapapeles, el texto queda seleccionado.
+- **Guardar lo importante:** marca favoritos y consulta los comandos recientes; estas listas y preferencias se guardan en el navegador.
+- **Navegar con teclado:** usa ↑/↓, `/` o Ctrl+K para buscar y `F` para alternar favoritos.
+- **Explorar categorías cómodamente:** busca categorías por nombre y selecciónalas con clic o con las flechas y Enter, sin perder la búsqueda de comandos.
+- **Ajustar la experiencia:** configura opciones de interfaz, revisa actualizaciones y abre las descargas desde el menú de ajustes.
+- **Usarlo en distintas pantallas:** la interfaz se adapta a móviles, respeta movimiento reducido y virtualiza la lista para seguir ágil con catálogos grandes.
+- **Usarlo sin conexión:** la edición web se genera como un HTML autónomo, sin servidor ni recursos remotos al abrirse.
 
-La página `descargas.html` detecta APK, EXE y AppImage disponibles en el release más reciente; también permite abrir la versión Web offline. Publica el sitio como Pages usando `index.html` y `descargas.html` desde la raíz, o descarga ambos archivos como parte de la versión web.
+### Cobertura del catálogo
 
-Usa los filtros **Angular**, **Ionic**, **React**, **Expo**, **Vitest**, **Playwright** y otros frameworks para encontrar sus recetas. **GitHub Copilot** reúne ejemplos de su CLI actual; **IA / LLM CLI** agrupa asistentes de terminal. **Red · diagnóstico** reúne consultas locales de DNS y conectividad e indica el sistema cuando corresponde. En **Paquetes · npm/pnpm/npx** se distingue entre instalar una biblioteca y ejecutar una herramienta temporal. Las recetas de instalación son plantillas: sustituye `nombre-paquete` por el nombre del paquete que quieres instalar. En las recetas manuales de infraestructura y bases de datos se advierte cuando el ejemplo puede modificar recursos o datos; comprueba siempre la cuenta, el contexto y el destino.
+Además de herramientas de desarrollo y bases de datos, el catálogo incluye filtros para **Angular**, **Ionic**, **React**, **Expo**, **Vitest** y **Playwright**. **GitHub Copilot** reúne ejemplos de su CLI; **IA / LLM CLI** agrupa asistentes de terminal; **Red · diagnóstico** incluye consultas de DNS y conectividad e indica el sistema cuando corresponde.
 
-Marca comandos con **☆** para encontrarlos en **Favoritos**; los comandos copiados aparecen en **Recientes**. Esas listas y los ajustes se guardan en el navegador. También puedes navegar con ↑/↓, abrir la búsqueda con `/` o Ctrl+K y alternar favoritos con `F`.
+En **Paquetes · npm/pnpm/npx** se distingue entre instalar una biblioteca y ejecutar una herramienta temporal. Las recetas de instalación son plantillas: sustituye `nombre-paquete` por el nombre que necesitas. Los ejemplos de infraestructura y bases de datos advierten si pueden modificar recursos o datos; revisa siempre cuenta, contexto y destino antes de ejecutarlos.
 
-El engranaje permite ajustar la opacidad del fondo, desactivar el resaltado de sintaxis, comprobar actualizaciones y abrir las descargas. La interfaz se adapta a pantallas pequeñas, respeta movimiento reducido y virtualiza la lista para mantenerla ágil aunque el catálogo crezca.
+## Elige cómo usarlo
 
-**Categoría** abre un panel desplazable con todas las categorías: escribe parte del nombre para reducir la lista, elige con clic o con las flechas y Enter. El filtro de categorías no altera tu búsqueda de comandos.
+| Plataforma | Cómo empezar |
+| --- | --- |
+| **Web offline** | Descarga el repositorio como ZIP, extráelo y abre `index.html` en un navegador moderno. En Android, usa un navegador compatible con archivos HTML locales. |
+| **Linux · Pop!_OS** | Descarga la AppImage o el paquete DEB desde [Releases](https://github.com/wanglingtech/comandos-latam/releases/latest). También está disponible el lanzador GTK heredado. |
+| **Windows** | Descarga el instalador `.exe` desde [Releases](https://github.com/wanglingtech/comandos-latam/releases/latest). |
+| **Android** | Descarga el APK universal desde [Releases](https://github.com/wanglingtech/comandos-latam/releases/latest); Android solicitará autorización para instalarlo. |
+| **macOS** | Puedes abrir la versión HTML offline. Actualmente este repositorio no publica un instalador de escritorio para macOS. |
 
-**Rotar imágenes** alterna los fondos de `arte/fondos` y los PNG de `arte/logos` cada 18 segundos. Puedes aportar variantes para `mobile`, `tablet` y `desktop`; cada grupo usa los mismos nombres base (por ejemplo, `rias-1.webp`) y el sitio selecciona el grupo según el ancho de pantalla. Los fondos que ya están directamente en `arte/fondos` se usan como variante predeterminada. El logo aparece en la cabecera y, al rotar, como icono de la pestaña. Desmarca la casilla para dejar el fondo y el logo fijos. La web pausa el reloj al ocultar la pestaña y respeta la preferencia de movimiento reducido. Publica únicamente imágenes con derechos de uso y atribución verificados.
+La app Tauri 2 comparte la interfaz y el catálogo en Web, Linux, Windows y Android. En escritorio, Windows y Linux AppImage usan el actualizador firmado; Android abre el APK nuevo para que el instalador del sistema actualice la app existente. Las actualizaciones Android requieren conservar el mismo identificador y keystore de firma entre versiones.
 
-### Mantener el catálogo
+La página [`descargas.html`](descargas.html) detecta los paquetes disponibles en el release más reciente y también permite abrir la versión Web offline. El sitio puede publicarse con `index.html` y `descargas.html` en GitHub Pages.
 
-- Añade recetas manuales a `recetas/*.tsv`: **categoría**, **comando**, **descripción** (tres campos separados por tabuladores). Incluye versión o plataforma si cambia la sintaxis; indica si un ejemplo modifica producción, un paquete o una base.
-- Las recetas originales están en `recetas.tsv`. El generador prioriza las recetas manuales y deduplica por categoría y comando. No edites `catalogo.json` ni `index.html` a mano.
-- La plantilla, los estilos y la lógica web viven en `web/plantilla.html`, `web/estilos.css` y `web/app.js`; el generador los integra en el HTML autónomo.
-- Regenera `catalogo.json` con las fuentes indicadas en [FUENTES.md](FUENTES.md) y después ejecuta `python3 web/generar.py` para actualizar `index.html`. Incluye los archivos generados en el mismo commit que sus fuentes.
-- El diseño Sakura usa CSS y un paisaje vectorial decorativo en la cabecera; los fondos y logos son archivos locales incluidos en `arte/` (véase [arte/README.md](arte/README.md)). No descarga imágenes, fuentes ni scripts al abrirse.
-- La pantalla GTK de actualización usa una sola imagen de fondo; la web guarda dos capas visibles y pausa la rotación cuando la pestaña está oculta.
+### Lanzador Linux heredado
+
+Con Python 3, PyGObject y GTK 3 instalados, ejecuta `./paleta.py`. Muestra una pantalla de inicio y actualización y luego abre el `index.html` actualizado en el navegador predeterminado. En la instalación original de COSMIC también aparece como *DevPal LATAM* con el atajo **Ctrl+Alt+K**.
+
+Al iniciar desde un clon Git limpio, el lanzador comprueba `origin/main` y aplica solo avances rápidos; nunca sobrescribe cambios locales ni resuelve divergencias automáticamente. Si no hay Git, remoto, conexión o autenticación, abre la copia local e informa el motivo. Para habilitar la actualización desde Git por primera vez, ejecuta `git pull --ff-only origin main` desde la carpeta del clon.
+
+## Desarrollo y catálogo
+
+### Preparar y compilar
+
+Para compilar la app Tauri instala Node.js 22, Rust y las dependencias del sistema indicadas por [Tauri](https://v2.tauri.app/start/prerequisites/). Luego, desde la raíz del proyecto:
+
+```bash
+npm ci
+npm run build:web
+```
+
+Para iniciar la app localmente usa `npm run app:dev`; para generar paquetes de escritorio, `npm run app:build`. En Android, ejecuta primero `npm run app:android:init` y luego `npm run app:android:apk`. El APK local sin el keystore de firma se genera sin firmar y no se puede instalar. Los pasos de configuración de firmas, secretos y releases están en [Empaquetado y releases](docs/markdown/01-empaquetado-y-releases.md).
+
+### Añadir recetas
+
+- Añade recetas manuales a `recetas/*.tsv` con tres campos separados por tabuladores: **categoría**, **comando** y **descripción**.
+- Indica plataforma o versión si cambia la sintaxis; advierte si un ejemplo puede modificar infraestructura, producción o datos.
+- Las recetas manuales tienen prioridad y se deduplican por categoría y comando. Las recetas originales están en `recetas.tsv`.
+- Regenera `catalogo.json` con las fuentes indicadas en [FUENTES.md](FUENTES.md) y después ejecuta `python3 web/generar.py` para actualizar `index.html`.
+- No edites `catalogo.json` ni `index.html` manualmente; incluye los archivos generados en el mismo commit que sus fuentes.
+
+La plantilla, los estilos y la lógica web viven en `web/plantilla.html`, `web/estilos.css` y `web/app.js`. El generador integra esos archivos en el HTML offline.
+
+## Documentación
+
+| Guía | Contenido |
+| --- | --- |
+| [Índice de documentación](docs/markdown/README.md) | Guías y matriz de plataformas publicadas. |
+| [Empaquetado, firmas y releases](docs/markdown/01-empaquetado-y-releases.md) | Builds, secretos, publicación automática y requisitos para otras plataformas. |
+| [Arquitectura y funcionamiento](docs/markdown/02-arquitectura-y-funcionamiento.md) | Catálogo, frontend, host Tauri/Rust, actualizaciones y lanzador GTK. |
+| [Mantenimiento y mejoras](docs/markdown/03-mantenimiento-y-mejoras.md) | Validación de cambios, flujo de trabajo y próximos pasos. |
+| [Licencia y derechos](docs/markdown/04-licencia-y-derechos.md) | Alcance de la licencia del proyecto y materiales excluidos. |
+
+## Tecnologías y estado de publicación
+
+| Entrega | Estado |
+| --- | --- |
+| Web offline | `index.html` y `descargas.html` se adjuntan al release. |
+| Linux escritorio | AppImage y DEB; actualización firmada para AppImage. |
+| Windows escritorio | Instalador NSIS `.exe` y artefactos de actualización firmados. |
+| Android | APK universal firmado con el keystore del proyecto. |
+| macOS | No incluido en los targets de empaquetado ni en el workflow actual. |
+| iOS | No configurado ni publicado por este repositorio. |
+
+El proyecto usa HTML, CSS y JavaScript para la interfaz web, y Tauri 2 con Rust para los paquetes de escritorio y Android. Que Tauri reconozca una plataforma no significa que este repositorio ya genere, firme, pruebe o publique un instalador para ella.
+
+## Licencia y atribuciones
+
+El código y la documentación originales se distribuyen bajo los términos de la [licencia propietaria](LICENSE). Los componentes, comandos, marcas e imágenes de terceros conservan sus propios derechos y licencias; consulta también la [nota sobre el arte](arte/README.md). La cabecera de este README muestra únicamente variantes del logo de DevPal LATAM, no imágenes de fondo.
+
+---
+
+<p align="center">
+  Hecho con dedicación por <strong>wanglingtech</strong> · <a href="https://github.com/wanglingtech/comandos-latam/releases/latest">Descarga DevPal LATAM</a>
+</p>
