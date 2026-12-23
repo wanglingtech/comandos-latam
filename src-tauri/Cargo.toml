@@ -1,6 +1,6 @@
 [package]
 name = "devpal-latam"
-version = "0.1.0"
+version = "0.1.1"
 description = "Paleta multiplataforma de comandos de software"
 authors = ["DevPal LATAM"]
 edition = "2021"

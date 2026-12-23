@@ -76,7 +76,7 @@ jobs:
 
       - name: Instalar Android SDK y NDK
         if: matrix.mobile == 'android'
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4.0.4
 
       - name: Instalar NDK requerido
         if: matrix.mobile == 'android'

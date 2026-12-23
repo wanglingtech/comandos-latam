@@ -850,7 +850,7 @@
   });
 
   /* ============ Versiones y actualizaciones ============ */
-  const VERSION = document.querySelector('meta[name="devpal-version"]')?.content || '0.1.0';
+  const VERSION = document.querySelector('meta[name="devpal-version"]')?.content || '0.1.1';
   const REPO_RELEASES = 'https://github.com/wanglingtech/comandos-latam/releases';
   const VERSION_API = 'https://api.github.com/repos/wanglingtech/comandos-latam/releases/latest';
   const actualizarBtn = el('buscarActualizacion');
