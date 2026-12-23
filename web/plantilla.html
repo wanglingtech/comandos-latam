@@ -1,177 +1,231 @@
 <!doctype html>
-<html lang="es"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>DevPal LATAM · Paleta de comandos de software</title>
-<link id="icono" rel="icon" type="image/png">
-<style>
-:root{color-scheme:dark;--bg:#141225;--ink:#fff6fd;--accent:#ffabd0;--line:#51455e}
-*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 system-ui,sans-serif}
-main{width:min(960px,96%);margin:1rem auto}header{position:relative;overflow:hidden;padding:1.4rem 2rem;border:1px solid #986787;border-radius:16px;background:linear-gradient(120deg,#322548,#6a4169)}
-header svg{position:absolute;right:0;bottom:0;height:100%;width:42%;opacity:.85}header h1,header p{position:relative;margin:0}
-header p{letter-spacing:.17em;color:#ffe6ed;font-size:.75rem;font-weight:700}h1{font-size:clamp(1.6rem,5vw,2.7rem)}
-.barra,.acciones{display:flex;gap:.6rem;margin:.9rem 0;flex-wrap:wrap;align-items:center}
-input,select,button{font:inherit;background:#262035;color:inherit;border:1px solid var(--line);border-radius:8px;padding:.55rem .8rem}
-input{min-width:12rem;flex:1}button{cursor:pointer}button:disabled{opacity:.45}button:hover:not(:disabled),button.activo{border-color:var(--accent);background:#423046}
-:focus-visible{outline:2px solid var(--accent);outline-offset:2px}#lista{list-style:none;padding:0;max-height:44vh;overflow:auto}
-#lista button{width:100%;text-align:left;margin-bottom:.25rem;display:grid;grid-template-columns:minmax(7rem,22%) 1fr;gap:.3rem .8rem}
-small{color:#f6bdda}code{overflow-wrap:anywhere;color:#fff}#lista span{grid-column:2;color:#dfd5e3;font-size:.88em}
-#estado{min-height:1.5em;color:#ffcae0}label{display:block}footer{color:#cfc1d6;font-size:.86rem}a{color:#ffc1de}
-@media(max-width:560px){#lista button{display:block}#lista small,#lista span{display:block}header{padding:1rem}select{width:100%}}
-.fondo{position:fixed;inset:0;pointer-events:none;z-index:-1;background-position:center;background-size:cover;opacity:0;transition:opacity 1.2s}
-.fondo.visible{opacity:.36}
-@media(prefers-reduced-motion:reduce){.fondo{transition:none}}
-.categorias{position:relative}
-.categorias summary{cursor:pointer;background:#262035;border:1px solid var(--line);border-radius:8px;padding:.55rem .8rem}
-.panel{position:absolute;right:0;top:100%;z-index:5;background:#241e34;border:1px solid var(--line);border-radius:8px;padding:.5rem;width:min(270px,86vw);box-shadow:0 12px 30px #0b0715cc}
-.panel input{width:100%;min-width:0}
-.lista-categorias{max-height:min(13rem,33vh);overflow-y:auto;overflow-x:hidden;margin-top:.4rem;display:flex;flex-direction:column;gap:2px}
-.lista-categorias button{flex:none;width:100%;text-align:left;background:transparent;border:0;border-radius:6px;padding:.4rem .55rem;line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.lista-categorias button:hover,.lista-categorias button:focus-visible{background:#423046;border:0}
-.lista-categorias button[aria-selected=true]{background:#68405f;color:#fff}
-.lista-categorias .vacio{margin:.3rem .5rem;color:#cfc1d6;font-size:.88em}
-@media(max-width:560px){.categorias{width:100%}.panel{left:0;right:auto}}
-#lista button:not(.activo){background:rgba(33,27,46,.86)}
-header{background:linear-gradient(120deg,#322548,#4a314d)}
-header img{width:68px;height:68px;position:absolute;right:1rem;top:50%;transform:translateY(-50%);border-radius:14px}
-header p,header h1{max-width:calc(100% - 70px)} 
-</style>
-<div class="fondo" aria-hidden="true"></div><div class="fondo" aria-hidden="true"></div><main><header>
-<svg viewBox="0 0 300 110" preserveAspectRatio="xMaxYMax slice" aria-hidden="true">
-<circle cx="216" cy="40" r="30" fill="#ffddce"/><path fill="#4b3455" d="M0 110 110 48 148 75 182 54 300 108v2z"/>
-<path fill="#2f253d" d="m50 110 117-44 32 16 48-35 53 38v25z"/><path fill="none" stroke="#2a2030" stroke-width="4" d="M304 3q-48 15-77 9m47 1-13 16"/>
-<g fill="#ffabd0"><path id="petal" d="M234 12q-13-10-12-3-3 8 12 3Z"/><use href="#petal" x="16" y="-2"/><use href="#petal" x="28" y="16"/><use href="#petal" x="-28" y="13"/><use href="#petal" x="-53" y="40"/></g></svg>
-<img id="logo" alt=""><p>桜 · PALETA DE COMANDOS DE SOFTWARE</p><h1>DevPal LATAM</h1></header>
-<div class="barra"><input type="search" id="buscar" aria-label="Buscar comando o tarea" placeholder="Busca: crear rama, Prisma, actualizar…" autofocus><details id="categorias" class="categorias"><summary>Categoría: Todas</summary><div class="panel"><input type="search" id="buscaGrupo" placeholder="Filtrar categorías…" aria-label="Filtrar categorías" autocomplete="off"><div id="grupo" class="lista-categorias" role="listbox" aria-label="Categorías"></div></div></details></div>
-<div class="acciones"><span id="cuenta"></span><button id="antes">Anterior</button><button id="despues">Siguiente</button><label><input type="checkbox" id="animar" style="min-width:0"> Rotar imágenes</label></div>
-<ul id="lista" aria-label="Elegir un ejemplo"></ul>
-<label for="ejemplo">Ejemplo editable</label><div class="barra"><input id="ejemplo" spellcheck="false"><button id="copiar">Copiar</button></div>
-<div id="estado" role="status"></div>
-<footer>Selecciona una receta, adapta sus argumentos y copia. Nada se ejecuta aquí. · Ejemplos adaptados de <a href="https://github.com/tldr-pages/tldr">tldr-pages</a> (<a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>) y Git; véase FUENTES.md.</footer></main>
-<script type="application/json" id="datos">__CATALOGO__</script>
-<script type="application/json" id="arte">__ARTE__</script>
-<script>
-const el = id => document.getElementById(id);
-el("animar").checked=!matchMedia("(prefers-reduced-motion: reduce)").matches;
-const arte=JSON.parse(el("arte").textContent), capas=document.querySelectorAll(".fondo");
-let turno=Math.floor(Date.now()/18000)%arte.fondos.length, reloj;
-function mostrarArte(){
-  const capa=turno%2;
-  capas[capa].style.backgroundImage=`url("${arte.fondos[turno%arte.fondos.length]}")`;
-  capas[capa].classList.add("visible");capas[1-capa].classList.remove("visible");
-  el("logo").src=el("icono").href=arte.logos[turno%arte.logos.length];
-}
-function cambiarAnimacion(){
-  clearInterval(reloj);
-  if(el("animar").checked && !document.hidden) reloj=setInterval(()=>{turno++;mostrarArte()},18000);
-}
-el("animar").onchange=cambiarAnimacion;
-document.addEventListener("visibilitychange",cambiarAnimacion);
-mostrarArte();
-cambiarAnimacion();
-const normal = s => s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
-const filas = JSON.parse(el("datos").textContent).map(([grupo, comando, descripcion]) =>
-  ({grupo, comando, descripcion, indice:normal([grupo, comando, descripcion].join(" "))}));
-let resultado = [], inicio = 0;
-const limite = 50;
-const categorias=["Todas", ...Array.from(new Set(filas.map(x=>x.grupo))).sort()];
-let categoria="Todas";
-function listarCategorias(){
-  const cont=el("grupo"), filtro=normal(el("buscaGrupo").value);
-  cont.replaceChildren();
-  const visibles=categorias.filter(g=>normal(g).includes(filtro));
-  for(const nombre of visibles){
-    const boton=document.createElement("button");
-    boton.type="button"; boton.textContent=nombre; boton.dataset.grupo=nombre;
-    boton.setAttribute("role","option");
-    boton.setAttribute("aria-selected",String(nombre===categoria));
-    boton.onclick=()=>elegirCategoria(nombre);
-    cont.append(boton);
-  }
-  if(!visibles.length){
-    const aviso=document.createElement("p");
-    aviso.className="vacio"; aviso.textContent="Sin categorías parecidas.";
-    cont.append(aviso);
-  }
-  cont.querySelector('[aria-selected="true"]')?.scrollIntoView({block:"nearest"});
-}
-function elegirCategoria(nombre){
-  categoria=nombre;
-  el("categorias").querySelector("summary").textContent=`Categoría: ${nombre}`;
-  el("categorias").open=false; filtrar(); el("buscar").focus();
-}
-el("categorias").ontoggle=()=>{
-  if(el("categorias").open){
-    listarCategorias(); el("buscaGrupo").focus(); el("buscaGrupo").select();
-  } else el("buscaGrupo").value="";
-};
-el("buscaGrupo").oninput=listarCategorias;
-el("buscaGrupo").onkeydown=e=>{
-  if(e.key==="Enter"){
-    e.preventDefault();
-    const primera=el("grupo").querySelector("button");
-    if(primera) elegirCategoria(primera.dataset.grupo);
-  } else if(e.key==="ArrowDown"){
-    e.preventDefault(); el("grupo").querySelector("button")?.focus();
-  }
-};
-el("grupo").onkeydown=e=>{
-  const botones=[...el("grupo").querySelectorAll("button")];
-  const i=botones.indexOf(document.activeElement);
-  if(e.key==="ArrowDown"){e.preventDefault(); botones[Math.min(i+1,botones.length-1)]?.focus()}
-  else if(e.key==="ArrowUp"){e.preventDefault(); (i<=0?el("buscaGrupo"):botones[i-1]).focus()}
-  else if(e.key==="Enter"||e.key===" "){e.preventDefault(); if(i>=0) elegirCategoria(botones[i].dataset.grupo)}
-};
-el("categorias").onkeydown=e=>{if(e.key==="Escape"){e.preventDefault();el("categorias").open=false;el("categorias").querySelector("summary").focus()}};
-document.addEventListener("pointerdown",e=>{if(!el("categorias").contains(e.target))el("categorias").open=false});
-listarCategorias();
-function filtrar() {
-  const palabras = normal(el("buscar").value).trim().split(/\s+/);
-  resultado = filas.filter(x=>(categoria==="Todas" || x.grupo===categoria)
-    && palabras.every(p=>x.indice.includes(p)));
-  inicio=0;
-  pagina();
-}
-function seleccionar(fila, boton) {
-  el("lista").querySelector(".activo")?.classList.remove("activo");
-  boton.classList.add("activo");
-  el("ejemplo").value=fila.comando;
-  el("estado").textContent=fila.descripcion;
-}
-function pagina() {
-  el("lista").replaceChildren();
-  el("ejemplo").value="";
-  el("estado").textContent="Sin resultados.";
-  for (const fila of resultado.slice(inicio,inicio+limite)) {
-    const li=document.createElement("li"), boton=document.createElement("button");
-    for(const [tag, texto] of [["small",fila.grupo],["code",fila.comando],["span",fila.descripcion]]) {
-      const nodo=document.createElement(tag);
-      nodo.textContent=texto;
-      boton.append(nodo);
-    }
-    boton.onclick=()=>seleccionar(fila,boton);
-    li.append(boton); el("lista").append(li);
-    if (!el("ejemplo").value) seleccionar(fila,boton);
-  }
-  el("lista").scrollTop=0;
-  el("antes").disabled=inicio===0;
-  el("despues").disabled=inicio+limite>=resultado.length;
-  el("copiar").disabled=!resultado.length;
-  el("cuenta").textContent=resultado.length ? `${inicio+1}–${Math.min(inicio+limite,resultado.length)} de ${resultado.length}` : "0 coincidencias";
-}
-async function copiar(){
-  const entrada=el("ejemplo");
-  if(!entrada.value.trim()) return;
-  try {
-    await navigator.clipboard.writeText(entrada.value);
-    el("estado").textContent="Copiado.";
-  } catch {
-    entrada.focus(); entrada.select();
-    el("estado").textContent=document.execCommand("copy") ? "Copiado." : "Texto seleccionado: usa la opción Copiar de tu dispositivo.";
-  }
-}
-el("antes").onclick=()=>{inicio-=limite;pagina()};
-el("despues").onclick=()=>{inicio+=limite;pagina()};
-el("buscar").oninput=filtrar;
-el("copiar").onclick=copiar;
-for(const id of ["buscar","ejemplo"]) el(id).onkeydown=e=>{if(e.key==="Enter") copiar()};
-filtrar();
-</script></html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="description" content="DevPal LATAM · Paleta de comandos de software para desarrolladores. Busca, adapta y copia comandos de Git, GitHub CLI, Copilot, Docker, Flutter, Kubernetes y más.">
+  <title>DevPal LATAM · Paleta de comandos de software</title>
+  <link id="icono" rel="icon" type="image/png">
+  <style>__ESTILOS__</style>
+</head>
+<body>
+  <a class="skip-link" href="#buscar">Saltar al buscador</a>
+
+  <!-- Capas de fondo rotativo (compatibles con tu generar.py) -->
+  <div class="fondo" aria-hidden="true"></div>
+  <div class="fondo" aria-hidden="true"></div>
+  <div class="scrim" aria-hidden="true"></div>
+
+  <div class="app-shell">
+    <!-- ===== Cabecera / Topbar ===== -->
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand__logo-wrap">
+          <img id="logo" class="brand__logo" alt="" aria-hidden="true">
+          <span class="brand__pulse" aria-hidden="true"></span>
+        </div>
+        <div class="brand__text">
+          <span class="brand__eyebrow">桜 · DevPal LATAM</span>
+          <h1 class="brand__title">Paleta de comandos de software</h1>
+        </div>
+      </div>
+
+      <div class="topbar__actions">
+        <div class="stat-pill" title="Comandos en el catálogo">
+          <span class="stat-pill__dot" aria-hidden="true"></span>
+          <span id="totalCatalogo">0</span>
+          <span class="stat-pill__label">comandos</span>
+        </div>
+
+        <details id="ajustesFondo" class="popover-menu">
+          <summary class="icon-btn" title="Ajustes de fondo" aria-label="Ajustes de fondo">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="12" cy="12" r="3"/>
+              <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/>
+            </svg>
+          </summary>
+          <div class="popover-panel popover-panel--settings">
+            <label class="range-label" for="opacidadFondo">
+              <span>Opacidad del fondo</span>
+              <output id="opacidadValor">32%</output>
+            </label>
+            <input type="range" id="opacidadFondo" min="0" max="60" value="32" step="1">
+            <div class="settings-row">
+              <span>Resaltar sintaxis CLI</span>
+              <label class="switch switch--sm">
+                <input type="checkbox" id="sintaxisToggle" checked>
+                <span class="switch__track"><span class="switch__thumb"></span></span>
+              </label>
+            </div>
+          </div>
+        </details>
+
+        <label class="switch" title="Rotar fondos e iconos cada 18 s">
+          <input type="checkbox" id="animar">
+          <span class="switch__track"><span class="switch__thumb"></span></span>
+          <span class="switch__label">Rotar imágenes</span>
+        </label>
+      </div>
+    </header>
+
+    <!-- ===== Hero compacto ===== -->
+    <section class="hero" aria-label="Encabezado">
+      <div class="hero__decor" aria-hidden="true">
+        <svg viewBox="0 0 300 110" preserveAspectRatio="xMaxYMax slice">
+          <circle cx="216" cy="40" r="30" fill="#ffddce"/>
+          <path fill="#4b3455" d="M0 110 110 48 148 75 182 54 300 108v2z"/>
+          <path fill="#2f253d" d="m50 110 117-44 32 16 48-35 53 38v25z"/>
+          <path fill="none" stroke="#2a2030" stroke-width="4" d="M304 3q-48 15-77 9m47 1-13 16"/>
+          <g fill="#ffabd0">
+            <path id="petal" d="M234 12q-13-10-12-3-3 8 12 3Z"/>
+            <use href="#petal" x="16" y="-2"/>
+            <use href="#petal" x="28" y="16"/>
+            <use href="#petal" x="-28" y="13"/>
+            <use href="#petal" x="-53" y="40"/>
+          </g>
+        </svg>
+      </div>
+      <div class="hero__text">
+        <p class="hero__eyebrow">Git · Docker · Copilot · Flutter · Kubernetes · IA</p>
+        <p class="hero__subtitle">Busca por tarea o comando, edita los argumentos y cópialo listo para tu terminal.</p>
+      </div>
+    </section>
+
+    <!-- ===== Toolbar: búsqueda + categoría + filtros rápidos ===== -->
+    <section class="toolbar" aria-label="Búsqueda y filtros">
+      <div class="search">
+        <svg class="search__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <circle cx="11" cy="11" r="7"/>
+          <path d="m21 21-4.3-4.3"/>
+        </svg>
+        <input
+          type="search"
+          id="buscar"
+          aria-label="Buscar comando o tarea"
+          placeholder="Buscar por comando o tarea: rama, contenedor, tablet…"
+          autocomplete="off"
+          spellcheck="false"
+          autofocus>
+        <button id="limpiarBuscar" type="button" class="search__clear" aria-label="Limpiar búsqueda" hidden>×</button>
+        <kbd class="search__hint" aria-hidden="true">/</kbd>
+      </div>
+
+      <details id="categorias" class="categorias">
+        <summary>
+          <span class="categorias__label">Categoría:</span>
+          <span class="categorias__value" id="categoriaActual">Todas</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="m6 9 6 6 6-6"/>
+          </svg>
+        </summary>
+        <div class="panel">
+          <div class="panel__search">
+            <input
+              type="search"
+              id="buscaGrupo"
+              placeholder="Filtrar categorías…"
+              aria-label="Filtrar categorías"
+              autocomplete="off">
+          </div>
+          <div id="grupo" class="lista-categorias" role="listbox" aria-label="Categorías"></div>
+        </div>
+      </details>
+
+      <div class="chips" role="group" aria-label="Filtros rápidos">
+        <button type="button" class="chip activo" id="chipTodas" data-modo="todas">Todas</button>
+        <button type="button" class="chip" id="chipFavoritos" data-modo="favoritos">★ Favoritos <span class="chip__count" id="favCount">0</span></button>
+        <button type="button" class="chip" id="chipRecientes" data-modo="recientes">🕘 Recientes</button>
+      </div>
+    </section>
+
+    <!-- ===== Tabla / Lista virtualizada ===== -->
+    <section class="table-card" aria-label="Lista de comandos">
+      <div class="table-head" role="row">
+        <span class="col-tool" role="columnheader">Herramienta</span>
+        <span class="col-cmd" role="columnheader">Comando / ejemplo</span>
+        <span class="col-desc" role="columnheader">Para qué sirve</span>
+        <span class="col-fav" aria-hidden="true"></span>
+      </div>
+
+      <div id="listaViewport" class="lista-viewport" tabindex="0" aria-label="Resultados de comandos">
+        <div id="listaTrack" class="lista-track">
+          <ul id="lista" class="lista" aria-label="Comandos disponibles"></ul>
+        </div>
+      </div>
+
+      <div class="table-footer">
+        <span id="cuenta" class="controls__count" aria-live="polite"></span>
+        <div class="controls__nav">
+          <button id="antes" type="button" class="btn btn--ghost btn--sm" title="Comando anterior (↑)">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 15-6-6-6 6"/></svg>
+            Anterior
+          </button>
+          <button id="despues" type="button" class="btn btn--ghost btn--sm" title="Comando siguiente (↓)">
+            Siguiente
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== Inspector / Editor inferior ===== -->
+    <section class="inspector" aria-label="Editar y copiar comando">
+      <div class="inspector__meta">
+        <div class="inspector__desc-row">
+          <span class="badge" id="badgeGrupo">—</span>
+          <p id="estado" class="inspector__desc" role="status" aria-live="polite"></p>
+        </div>
+        <div class="inspector__hints" aria-hidden="true">
+          <span><kbd>↑</kbd><kbd>↓</kbd> seleccionar</span>
+          <span><kbd>Enter</kbd> copiar</span>
+          <span><kbd>F</kbd> favorito</span>
+          <span><kbd>/</kbd> buscar</span>
+        </div>
+      </div>
+
+      <div class="inspector__row">
+        <div class="editor-wrap">
+          <span class="editor-wrap__prompt" aria-hidden="true">$</span>
+          <input
+            id="ejemplo"
+            class="editor__input"
+            spellcheck="false"
+            autocomplete="off"
+            aria-label="Ejemplo editable"
+            placeholder="Selecciona un comando arriba…">
+          <button id="resetEjemplo" type="button" class="editor__reset" title="Restablecer comando original" aria-label="Restablecer comando original" hidden>↺</button>
+        </div>
+
+        <button id="btnFav" type="button" class="btn btn--icon" title="Marcar como favorito (F)" aria-label="Marcar como favorito">
+          <span id="btnFavIcon" aria-hidden="true">☆</span>
+        </button>
+
+        <button id="copiar" type="button" class="btn btn--primary" title="Copiar comando (Enter)">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <rect x="9" y="9" width="13" height="13" rx="2"/>
+            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </svg>
+          <span id="copiarLabel">Copiar</span>
+          <kbd class="btn__kbd" aria-hidden="true">↵</kbd>
+        </button>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <span>Selecciona una fila y pulsa Enter o <strong>Copiar</strong>; edita el ejemplo antes de pegarlo en tu terminal.</span>
+      <span class="footer__credits">
+        Ejemplos adaptados de <a href="https://github.com/tldr-pages/tldr" target="_blank" rel="noopener">tldr-pages</a>
+        (<a href="https://creativecommons.org/licenses/by/4.0/" target="_blank" rel="noopener">CC BY 4.0</a>) y Git · <code>FUENTES.md</code>
+      </span>
+    </footer>
+  </div>
+
+  <!-- Toast de copiado -->
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script type="application/json" id="datos">__CATALOGO__</script>
+  <script type="application/json" id="arte">__ARTE__</script>
+  <script>__APP_JS__</script>
+</body>
+</html>

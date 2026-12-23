@@ -1,0 +1,77 @@
+Git	git rebase -i HEAD~3	Editar los últimos tres commits; coordina antes si ya compartiste esa historia.
+Git	git worktree add ../carpeta rama	Crear otro árbol de trabajo para una rama sin cambiar la carpeta actual.
+Git	git reflog --date=relative	Consultar movimientos recientes de HEAD y referencias locales.
+Git	git submodule status --recursive	Mostrar el estado de los submódulos anidados.
+Git	git stash push --include-untracked -m "cambio temporal"	Guardar cambios rastreados y archivos nuevos en una entrada temporal.
+Git	git stash pop	Restaurar y quitar la entrada más reciente; revisa posibles conflictos.
+GitHub Copilot	npm install -g @github/copilot	Instalar la CLI oficial de GitHub Copilot para el usuario.
+GitHub Copilot	copilot	Iniciar Copilot CLI; autentícate con /login cuando lo solicite.
+GitHub Copilot	copilot help	Consultar los comandos y opciones disponibles en Copilot CLI.
+GitHub Copilot	copilot -p "Explica este error de compilación"	Enviar una consulta puntual; revisa los permisos activos y los datos que compartes.
+GitHub Copilot	copilot --allow-tool='shell(git status)' -p "Resume el estado de Git"	Permitir solo git status durante esta consulta de Copilot CLI.
+GitHub Copilot	gh copilot	Iniciar Copilot CLI desde GitHub CLI; esta integración todavía está en vista previa.
+GitHub CLI	gh auth status	Consultar las cuentas y el estado de autenticación de GitHub CLI.
+GitHub CLI	gh pr list --state open	Listar pull requests abiertos del repositorio actual.
+GitHub CLI	gh pr view --web	Abrir en el navegador el pull request asociado a la rama actual.
+GitHub CLI	gh pr checks	Ver el resultado de las comprobaciones del pull request actual.
+GitHub CLI	gh issue list --state open	Listar los issues abiertos del repositorio actual.
+GitHub CLI	gh run list --limit 10	Mostrar las diez ejecuciones más recientes de GitHub Actions.
+GitHub CLI	gh run view ID_RUN --log	Consultar los registros de una ejecución; sustituye ID_RUN por su identificador.
+GitHub CLI	gh run watch ID_RUN	Seguir el progreso de una ejecución de Actions.
+GitHub CLI	gh run rerun ID_RUN --failed	Repetir trabajos fallidos; confirma que no vuelva a desplegar o modificar servicios.
+GitHub CLI	gh workflow list	Listar workflows de GitHub Actions del repositorio actual.
+GitHub CLI	gh workflow view deploy.yml	Consultar el workflow y sus eventos configurados.
+GitHub CLI	gh workflow run deploy.yml --ref NOMBRE_RAMA	Lanzar el workflow manualmente; revisa sus efectos y la rama antes.
+GitHub CLI	gh run download ID_RUN	Descargar artefactos de una ejecución de Actions.
+IA / LLM CLI	npx @google/gemini-cli	Iniciar Gemini CLI temporalmente con npx y autenticar la cuenta si se solicita.
+IA / LLM CLI	npm install -g @google/gemini-cli	Instalar Gemini CLI globalmente con npm.
+IA / LLM CLI	gemini -p "Resume este proyecto"	Enviar una consulta de una sola ejecución a Gemini usando el proyecto actual.
+IA / LLM CLI	claude -p "Resume este proyecto"	Enviar una consulta de una sola ejecución a Claude Code.
+IA / LLM CLI	claude -c	Continuar la sesión reciente de Claude Code en la carpeta actual.
+IA / LLM CLI	claude doctor	Revisar la instalación y la configuración local de Claude Code.
+IA / LLM CLI	aider --help	Consultar opciones y modelos disponibles en Aider.
+IA / LLM CLI	aider --read README.md	Abrir Aider con el README como contexto de solo lectura.
+IA / LLM CLI	llm models	Listar los modelos disponibles para la CLI llm.
+IA / LLM CLI	llm -m NOMBRE_MODELO "Resume este proyecto"	Enviar una consulta al modelo configurado; revisa dónde se procesan los datos.
+Ollama	ollama stop NOMBRE_MODELO	Detener un modelo local en ejecución sin eliminarlo.
+Red · diagnóstico	curl -I --max-time 10 https://example.com	Consultar cabeceras HTTP y latencia sin descargar el cuerpo de la página.
+Red · diagnóstico	curl --fail --show-error --location URL --output archivo.bin	Descargar una URL a un archivo; verifica el origen y la ruta de destino.
+Red · diagnóstico	ss -tulpn	Linux: mostrar sockets en escucha y procesos asociados; puede requerir permisos elevados.
+Red · diagnóstico	dig example.com	Consultar los registros DNS de un dominio con el resolvedor configurado.
+Red · diagnóstico	nc -vz example.com 443	Comprobar conectividad TCP con el puerto HTTPS de un host conocido.
+Red · diagnóstico	mtr -r -c 10 example.com	Linux: resumir diez saltos de red hacia un host conocido.
+Red · diagnóstico	tcpdump -ni INTERFAZ -c 20 host example.com	Linux: capturar hasta 20 paquetes; requiere permiso sobre la interfaz y la red.
+Astro	npx astro dev	Iniciar el servidor local de desarrollo de Astro.
+Astro	npx astro preview	Previsualizar localmente la compilación creada por Astro.
+Astro	npx astro check	Revisar errores de tipos y accesibilidad si el proyecto tiene astro check configurado.
+Svelte	npm run dev	Iniciar el servidor de desarrollo definido por el proyecto Svelte.
+Svelte	npm run build	Compilar el proyecto Svelte para producción.
+Solid	npm run dev	Iniciar el servidor de desarrollo de la plantilla Solid.
+Solid	npm run build	Compilar la aplicación Solid para producción.
+Expo	npx create-expo-app@latest mi-app	Crear una aplicación Expo con el asistente oficial.
+Expo	npx expo start	Iniciar Metro y mostrar el QR para abrir la aplicación.
+Expo	npx expo run:android	Compilar e iniciar la aplicación en Android; requiere SDK y dispositivo configurados.
+Expo	npx expo run:ios	macOS: Compilar e iniciar en el simulador iOS; requiere Xcode.
+Expo	npx expo install expo-camera	Instalar una biblioteca con la versión compatible con el SDK Expo del proyecto.
+Expo	npx expo-doctor	Revisar dependencias y configuración comunes del proyecto Expo.
+Ionic	npx cap sync	Sincronizar recursos web y plugins nativos de Capacitor en las plataformas configuradas.
+Ionic	npx cap open android	Abrir el proyecto Android de Capacitor en Android Studio.
+Ionic	npx cap doctor	Revisar dependencias y configuración de una aplicación Capacitor.
+Tauri	npx tauri dev	Iniciar la aplicación Tauri en modo de desarrollo.
+Drizzle	npm install -D drizzle-kit	Agregar Drizzle Kit como herramienta de desarrollo del proyecto.
+Drizzle	npx drizzle-kit generate	Generar archivos de migración SQL desde el esquema Drizzle.
+Drizzle	npx drizzle-kit migrate	Aplicar migraciones pendientes a la base configurada; confirma el destino.
+Drizzle	npx drizzle-kit check	Comprobar conflictos entre las migraciones generadas.
+Drizzle	npx drizzle-kit push	Aplicar el esquema directamente a la base; revisa el destino porque modifica datos.
+Drizzle	npx drizzle-kit studio	Abrir Drizzle Studio para inspeccionar la base configurada.
+Prisma ORM 7	npx prisma db pull	Actualizar el esquema desde la base configurada; revisa el destino antes de sobrescribir.
+Vitest	npm install -D vitest	Agregar Vitest como herramienta de pruebas del proyecto.
+Vitest	npx vitest run	Ejecutar las pruebas una vez sin activar el modo observación.
+Vitest	npx vitest run src/ejemplo.test.ts	Ejecutar un archivo de pruebas concreto con Vitest.
+Vitest	npx vitest --ui	Abrir la interfaz de Vitest; requiere instalar @vitest/ui.
+Playwright	npm install -D @playwright/test	Agregar Playwright Test como dependencia de desarrollo.
+Playwright	npx playwright install chromium	Descargar Chromium para las pruebas de Playwright.
+Playwright	npx playwright test	Ejecutar las pruebas end-to-end del proyecto.
+Playwright	npx playwright test --ui	Abrir la interfaz interactiva de Playwright Test.
+Playwright	npx playwright test tests/ejemplo.spec.ts	Ejecutar un archivo de pruebas concreto con Playwright.
+Playwright	npx playwright codegen https://example.com	Abrir el navegador para generar acciones de prueba sobre un sitio.

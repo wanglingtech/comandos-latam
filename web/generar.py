@@ -11,8 +11,6 @@ def generar():
     filas = json.loads((ROOT / "catalogo.json").read_text(encoding="utf-8"))
     datos = json.dumps(filas, ensure_ascii=False).replace("<", "\\u003c")
     plantilla = (WEB / "plantilla.html").read_text(encoding="utf-8")
-    if plantilla.count("__CATALOGO__") != 1:
-        raise ValueError("La plantilla requiere un marcador de catálogo.")
     def imagenes(carpeta, extension, mime):
         return ["data:" + mime + ";base64," + base64.b64encode(p.read_bytes()).decode("ascii")
                 for p in sorted((ROOT / "arte" / carpeta).glob("*." + extension))]
@@ -20,8 +18,17 @@ def generar():
             "fondos": imagenes("fondos", "jpg", "image/jpeg")}
     if not all(arte.values()):
         raise ValueError("Faltan logos o fondos en arte/")
-    html = plantilla.replace("__ARTE__", json.dumps(arte))
-    (ROOT / "index.html").write_text(html.replace("__CATALOGO__", datos), encoding="utf-8")
+    replacements = {
+        "__CATALOGO__": datos,
+        "__ARTE__": json.dumps(arte),
+        "__ESTILOS__": (WEB / "estilos.css").read_text(encoding="utf-8"),
+        "__APP_JS__": (WEB / "app.js").read_text(encoding="utf-8"),
+    }
+    for marker, value in replacements.items():
+        if plantilla.count(marker) != 1:
+            raise ValueError(f"La plantilla requiere exactamente un marcador {marker}.")
+        plantilla = plantilla.replace(marker, value)
+    (ROOT / "index.html").write_text(plantilla, encoding="utf-8")
 
 
 if __name__ == "__main__":

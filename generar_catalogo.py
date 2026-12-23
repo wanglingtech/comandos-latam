@@ -12,7 +12,9 @@ ROOT = Path(__file__).resolve().parent
 CATEGORIES = {
     "Git": "git gitk scalar",
     "Flutter": "flutter", "Dart": "dart", "Docker": "docker podman",
-    "GitHub CLI": "gh", "Android / ADB": "adb",
+    "GitHub CLI": "gh", "GitHub Copilot": "copilot",
+    "IA / LLM CLI": "aider claude gemini llm",
+    "Android / ADB": "adb",
     "Kubernetes": "kubectl helm",
     "AWS CLI": "aws", "Google Cloud CLI": "gcloud", "Terraform": "terraform",
     "Ansible": "ansible",
@@ -23,12 +25,16 @@ CATEGORIES = {
     "Paquetes · npm": "npm", "Paquetes · pnpm": "pnpm", "Paquetes · npx": "npx",
     "Ruby on Rails": "rails", "Vite": "vite",
     "Rust": "cargo rustup rustc", "Go": "go gofmt",
+    "Astro": "astro", "Svelte": "svelte sv", "Solid": "solid",
+    "Expo": "expo", "Tauri": "tauri", "Drizzle": "drizzle drizzle-kit",
+    "Vitest": "vitest", "Playwright": "playwright",
     "C / C++": "cc gcc g++ clang cmake make ninja",
     "Java / Kotlin": "java javac gradle mvn kotlin kotlinc",
     "PHP": "php composer artisan", "Ruby": "ruby gem bundle rake",
     "C# / .NET": "dotnet", "Swift": "swift", "Lua": "lua",
     "PostgreSQL": "psql pg_dump pg_restore createdb pg_isready",
     "Godot": "godot", "Ollama": "ollama",
+    "Red · diagnóstico": "curl ss dig nc mtr tcpdump",
     "Bash / Linux": "bash zsh pwd cd ls cat head tail cp mv mkdir touch find grep rg sed awk sort uniq cut tr wc printf echo test read chmod stat date du df tar gzip xargs tee env export alias history jobs ps top free man less diff which type dirname basename realpath readlink seq sleep file jq systemctl journalctl flatpak apt apt-cache uname lsblk df tree",
 }
 

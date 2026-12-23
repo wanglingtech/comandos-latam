@@ -11,9 +11,19 @@ las traducciones de Git 2.53 proceden de [git/git, po/es.po](https://github.com/
 Las páginas de tldr se agrupan por herramienta en `generar_catalogo.py`.
 Además de las categorías anteriores, se incluyen páginas de AWS CLI, Google
 Cloud CLI, Terraform, Ansible, SQLite, MySQL/MariaDB, Redis y Helm; Podman se
-agrupa con Docker. Las recetas revisadas manualmente se mantienen en
-`recetas/*.tsv` y complementan esas páginas con tareas habituales y avisos
-cuando una operación puede modificar recursos o datos.
+agrupa con Docker. También se agrupan páginas de Aider, llm, curl, nc, mtr y
+herramientas de frameworks modernos. Las recetas revisadas manualmente se
+mantienen en `recetas/*.tsv` y complementan esas páginas con tareas habituales
+y avisos cuando una operación puede modificar recursos o datos.
+
+Las recetas recientes incluyen la CLI actual de GitHub Copilot y su integración
+en vista previa con `gh`, según la [documentación de Copilot CLI](https://docs.github.com/copilot/concepts/agents/about-copilot-cli)
+y el [manual `gh copilot`](https://cli.github.com/manual/gh_copilot). No se
+recomienda instalar la antigua extensión `github/gh-copilot`, archivada y
+deprecada en 2025. Otras referencias oficiales: [Gemini CLI](https://github.com/google-gemini/gemini-cli),
+[Claude Code](https://code.claude.com/docs/en/cli-reference), [Ollama CLI](https://docs.ollama.com/cli),
+[Expo CLI](https://docs.expo.dev/more/expo-cli/), [Drizzle Kit](https://orm.drizzle.team/docs/kit-overview),
+[Vitest](https://vitest.dev/guide/cli) y [Playwright](https://playwright.dev/docs/test-cli).
 
 Para ampliar el catálogo, añade a `recetas.tsv` una línea con categoría,
 comando y descripción separados por tabuladores. Regenera desde esta carpeta:
