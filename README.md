@@ -31,8 +31,6 @@
   <img src="arte/logos/logo-6.png" width="82" alt="Variante de logo DevPal LATAM 6">
 </p>
 
----
-
 ## Conoce DevPal LATAM
 
 DevPal LATAM es una paleta offline en español para buscar comandos por tarea, entender para qué sirven y adaptar los ejemplos antes de copiarlos. Reúne herramientas y frameworks de desarrollo en una interfaz rápida, accesible y preparada para crecer.
@@ -65,9 +63,9 @@ En **Paquetes · npm/pnpm/npx** se distingue entre instalar una biblioteca y eje
 | **Linux · Pop!_OS** | Descarga la AppImage o el paquete DEB desde [Releases](https://github.com/wanglingtech/comandos-latam/releases/latest). También está disponible el lanzador GTK heredado. |
 | **Windows** | Descarga el instalador `.exe` desde [Releases](https://github.com/wanglingtech/comandos-latam/releases/latest). |
 | **Android** | Descarga el APK universal desde [Releases](https://github.com/wanglingtech/comandos-latam/releases/latest); Android solicitará autorización para instalarlo. |
-| **macOS** | Puedes abrir la versión HTML offline. Actualmente este repositorio no publica un instalador de escritorio para macOS. |
+| **macOS** | El workflow está configurado para crear un DMG; firma y notarización de Apple aún no están configuradas. |
 
-La app Tauri 2 comparte la interfaz y el catálogo en Web, Linux, Windows y Android. En escritorio, Windows y Linux AppImage usan el actualizador firmado; Android abre el APK nuevo para que el instalador del sistema actualice la app existente. Las actualizaciones Android requieren conservar el mismo identificador y keystore de firma entre versiones.
+La app Tauri 2 comparte la interfaz y el catálogo en Web, Linux, Windows y Android. En escritorio, Windows y Linux AppImage usan el actualizador firmado; Android abre el APK nuevo para que el instalador del sistema actualice la app existente. Las actualizaciones Android requieren conservar el mismo identificador y keystore de firma entre versiones. El nuevo instalador debe tener un `versionCode` mayor; la rama de actualización configura `0.1.2`/`1002`.
 
 La página [`descargas.html`](descargas.html) detecta los paquetes disponibles en el release más reciente y también permite abrir la versión Web offline. El sitio puede publicarse con `index.html` y `descargas.html` en GitHub Pages.
 
@@ -89,6 +87,8 @@ npm run build:web
 ```
 
 Para iniciar la app localmente usa `npm run app:dev`; para generar paquetes de escritorio, `npm run app:build`. En Android, ejecuta primero `npm run app:android:init` y luego `npm run app:android:apk`. El APK local sin el keystore de firma se genera sin firmar y no se puede instalar. Los pasos de configuración de firmas, secretos y releases están en [Empaquetado y releases](docs/markdown/01-empaquetado-y-releases.md).
+
+La [guía paso a paso de empaquetado Tauri](docs/EMPAQUETADO_TAURI.md) documenta desde cero la generación de iconos de marca, APK/keystore, instaladores `.exe`, Linux y DMG de macOS.
 
 ### Añadir recetas
 
@@ -118,7 +118,7 @@ La plantilla, los estilos y la lógica web viven en `web/plantilla.html`, `web/e
 | Linux escritorio | AppImage y DEB; actualización firmada para AppImage. |
 | Windows escritorio | Instalador NSIS `.exe` y artefactos de actualización firmados. |
 | Android | APK universal firmado con el keystore del proyecto. |
-| macOS | No incluido en los targets de empaquetado ni en el workflow actual. |
+| macOS | Target DMG y runner `macos-latest` configurados; firma y notarización no configuradas. |
 | iOS | No configurado ni publicado por este repositorio. |
 
 El proyecto usa HTML, CSS y JavaScript para la interfaz web, y Tauri 2 con Rust para los paquetes de escritorio y Android. Que Tauri reconozca una plataforma no significa que este repositorio ya genere, firme, pruebe o publique un instalador para ella.

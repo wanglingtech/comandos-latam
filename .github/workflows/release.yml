@@ -36,6 +36,10 @@ jobs:
           test -n "$ANDROID_KEY_BASE64" || { echo "Configura ANDROID_KEY_BASE64 en los secretos del repositorio."; exit 1; }
           test -n "$ANDROID_KEY_ALIAS" || { echo "Configura ANDROID_KEY_ALIAS en los secretos del repositorio."; exit 1; }
           test -n "$ANDROID_KEY_PASSWORD" || { echo "Configura ANDROID_KEY_PASSWORD en los secretos del repositorio."; exit 1; }
+          printf '%s' "$ANDROID_KEY_BASE64" | base64 --decode >/dev/null 2>&1 || {
+            echo "ANDROID_KEY_BASE64 debe ser el Base64 válido del keystore Android; genéralo con: base64 < release.jks | tr -d '\\n'"
+            exit 1
+          }
 
   release:
     needs: validate
@@ -47,6 +51,9 @@ jobs:
             mobile: ""
             args: ""
           - platform: windows-latest
+            mobile: ""
+            args: ""
+          - platform: macos-latest
             mobile: ""
             args: ""
           - platform: ubuntu-22.04

@@ -1,6 +1,6 @@
 # Empaquetado, firma y releases multiplataforma
 
-Esta guía documenta el flujo que usa DevPal LATAM. La configuración vigente compila Web, Linux, Windows y Android. macOS e iOS requieren trabajo adicional y no deben anunciarse como instaladores disponibles hasta integrar y probar sus jobs.
+Esta guía documenta el flujo que usa DevPal LATAM. La configuración de la rama de publicación compila Web, Linux, Windows, macOS y Android. El DMG de macOS aún requiere firma/notarización y validación en un Mac antes de anunciarse como instalador listo para distribución.
 
 ## 1. Qué produce el flujo actual
 
@@ -10,6 +10,7 @@ El flujo [`.github/workflows/release.yml`](../../.github/workflows/release.yml) 
 | --- | --- | --- |
 | `ubuntu-22.04` | AppImage y DEB, artefactos `.sig`, `latest.json`, `index.html` y `descargas.html` | El updater de Tauri firma los artefactos de actualización. |
 | `windows-latest` | Instalador NSIS `.exe` y artefactos `.sig` | La firma del updater no equivale a firma Authenticode de Microsoft. |
+| `macos-latest` | DMG | La firma/notarización de Apple todavía no está configurada. |
 | `ubuntu-22.04` con Android | APK universal | Usa Java 21, Android SDK, NDK `27.2.12479018` y el keystore de release. |
 
 GitHub añade también los archivos de código fuente `.zip` y `.tar.gz`. La página del release es la distribución oficial; los archivos de CI no deben copiarse a otro release a mano.
@@ -143,7 +144,7 @@ npm run app:build
 
 Los bundles de escritorio locales aparecen bajo `src-tauri/target/release/bundle/`.
 
-Para Android, inicializa el proyecto nativo una vez y luego compila:
+Para Android, inicializa el proyecto nativo una vez y luego compila. El proyecto configura el `versionCode` explícitamente en `bundle.android.versionCode`; increméntalo en cada publicación además de sincronizar la versión SemVer:
 
 ```sh
 npm run app:android:init
@@ -180,22 +181,13 @@ Si solo falla una plataforma por un secreto corregido, actualiza el secreto en G
 
 `ANDROID_KEY_BASE64` puede incluir texto extraño copiado desde el terminal, como un `%` del prompt, comillas o caracteres adicionales. Regenera la cadena con el comando correspondiente al sistema, reemplaza el secreto directamente en GitHub y vuelve a ejecutar el job fallido. Nunca muestres el secreto para diagnosticarlo.
 
-## 6. Qué hace falta para macOS e iOS
+## 6. Firma de macOS e iOS
 
-El proyecto reconoce `macos` en el comando Rust `runtime_platform`, y el plugin updater no está excluido en macOS; eso no significa que haya un bundle macOS listo. Actualmente:
+El workflow genera un DMG de macOS en `macos-latest`, pero el artefacto no está firmado ni notarizado por Apple. Antes de distribuirlo ampliamente, planifica y valida:
 
-- `src-tauri/tauri.conf.json` lista `nsis`, `appimage` y `deb`, pero no `dmg`.
-- `.github/workflows/release.yml` no contiene un runner macOS.
-- La página `web/descargas.html` no tiene tarjeta ni selección de `.dmg`.
-- iOS no está incluido en la matriz.
-
-Para habilitar macOS, planifica y valida en un runner `macos-latest`:
-
-1. Agrega el bundle `dmg` a la configuración y ajusta la matriz para construirlo en macOS.
-2. Configura firma y notarización de Apple; requiere certificados/cuenta apropiados. Guarda certificado `.p12` codificado y contraseñas solo como secretos de Actions.
-3. Revisa los artefactos que Tauri genera para la distribución y para el updater; conserva sus firmas y metadata en el mismo release.
-4. Añade detección y enlaces `.dmg` en `web/descargas.html`.
-5. Prueba instalación, primera apertura, actualización desde una versión anterior y ejecución en un Mac limpio, tanto Apple Silicon como Intel si ambos se pretenden soportar.
+1. Configura firma y notarización de Apple; requiere certificados/cuenta apropiados. Guarda certificado `.p12` codificado y contraseñas solo como secretos de Actions.
+2. Revisa los artefactos que Tauri genera para la distribución y para el updater; conserva sus firmas y metadata en el mismo release.
+3. Prueba instalación, primera apertura, actualización desde una versión anterior y ejecución en un Mac limpio, tanto Apple Silicon como Intel si ambos se pretenden soportar.
 
 Entre los valores de firma/notarización documentados por Tauri están `APPLE_CERTIFICATE` (P12 codificado en Base64), `APPLE_CERTIFICATE_PASSWORD`, `APPLE_SIGNING_IDENTITY` y, según el método de notarización, `APPLE_ID`, `APPLE_PASSWORD` y `APPLE_TEAM_ID` o `APPLE_API_ISSUER`, `APPLE_API_KEY` y `APPLE_API_KEY_PATH`. Se configuran en el job macOS como secretos/variables; `APPLE_API_KEY_PATH` debe apuntar a un archivo temporal creado durante el job. No todos los métodos requieren todos los valores.
 
