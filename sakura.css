@@ -50,3 +50,22 @@ checkbutton check { background-color: #241e34; border: 1px solid #8b719b; }
 checkbutton check:checked { background-color: #db6b9e; }
 popover { background-color: #241e34; border: 1px solid #6d5a7a; }
 popover entry { background-color: #1c1628; color: #fff3fa; }
+
+#actualizador {
+    background-color: rgba(20, 18, 37, .94);
+    border: 1px solid #6d5a7a;
+    border-radius: 18px;
+    padding: 24px;
+}
+#actualizador-titulo { color: #fff6fd; font-size: 20px; font-weight: bold; }
+#actualizador-frase { color: #ffd9e8; font-size: 14px; }
+#actualizador-estado { color: #dfd5e3; }
+progressbar trough {
+    background-color: #1c1628;
+    border: 1px solid #6d5a7a;
+    border-radius: 999px;
+}
+progressbar progress {
+    background-color: #ff6bab;
+    border-radius: 999px;
+}
