@@ -53,6 +53,9 @@ jobs:
           - platform: windows-latest
             mobile: ""
             args: ""
+          - platform: macos-latest
+            mobile: ""
+            args: ""
           - platform: ubuntu-22.04
             mobile: android
             args: --apk
