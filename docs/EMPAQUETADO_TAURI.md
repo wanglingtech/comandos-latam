@@ -4,7 +4,7 @@ Esta guía resume cómo preparar iconos, instaladores y publicaciones de una app
 
 ## 1. Preparar el proyecto
 
-Instala Node.js, Rust y las dependencias nativas de la plataforma siguiendo los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/). En un proyecto con npm, instala las dependencias con `npm ci`. La configuración de Tauri vive en `src-tauri/tauri.conf.json`; `build.frontendDist` debe apuntar a la carpeta que produce el comando `build.beforeBuildCommand`.
+Si partes de una carpeta vacía, crea el esqueleto con `npm create tauri-app@latest` y elige el frontend y el gestor de paquetes que usarás. Instala Node.js, Rust y las dependencias nativas de cada plataforma siguiendo los [prerrequisitos de Tauri 2](https://v2.tauri.app/start/prerequisites/). En un proyecto con npm, instala las dependencias con `npm ci`. La configuración de Tauri vive en `src-tauri/tauri.conf.json`; `build.frontendDist` debe apuntar a la carpeta que produce el comando `build.beforeBuildCommand`.
 
 Define un `productName` legible, un `identifier` estable y una versión coherente en `package.json` y `src-tauri/Cargo.toml`. No cambies el identificador de una aplicación ya distribuida: Android, los instaladores y el actualizador lo usan para reconocer la misma app.
 
@@ -56,7 +56,7 @@ base64 < release.jks | tr -d '\n'
 
 Guarda el resultado de Base64, sin comillas ni texto extra, como `ANDROID_KEY_BASE64`; configura también `ANDROID_KEY_ALIAS` y `ANDROID_KEY_PASSWORD` en los secretos del entorno de compilación. La compilación automatizada escribe `keystore.properties` y decodifica el archivo temporalmente. No subas el keystore, sus contraseñas ni `keystore.properties` al repositorio.
 
-Para que Android instale el APK nuevo como actualización, conserva el mismo `identifier`/`applicationId` y la misma clave, incrementa la versión SemVer del proyecto y verifica que el `versionCode` generado sea mayor que el de la versión instalada. Si administras `bundle.android.versionCode` explícitamente, increméntalo en cada publicación. Conserva una copia segura de la clave: perderla impide publicar actualizaciones compatibles para esa instalación.
+Para que Android instale el APK nuevo como actualización, conserva el mismo `identifier`/`applicationId` y la misma clave, incrementa la versión SemVer del proyecto y `bundle.android.versionCode` en `src-tauri/tauri.conf.json`, y verifica que el código generado sea mayor que el de la versión instalada. Este proyecto usa `versionCode: 1002` para `0.1.2`; aumenta ese número en cada publicación Android. Conserva una copia segura de la clave: perderla impide publicar actualizaciones compatibles para esa instalación.
 
 ## 5. Firmar el actualizador de escritorio
 
