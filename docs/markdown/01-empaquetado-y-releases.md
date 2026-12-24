@@ -155,15 +155,11 @@ El APK local no queda firmado solo por ejecutar esos comandos. Para firmarlo, co
 
 ## 5. Versionar y publicar
 
-1. Cambia la versión con SemVer. Por ejemplo:
+Antes de fusionar el PR de una versión nueva:
 
-   ```sh
-   npm version patch --no-git-tag-version
-   ```
-
-2. Copia la misma versión en `src-tauri/Cargo.toml`. Ejecuta `cargo check --manifest-path src-tauri/Cargo.toml` para comprobar el manifiesto y actualizar el lockfile si corresponde.
-3. Ejecuta `npm run build:web`; `web/generar.py` comprueba que la versión de `package.json` coincida con Cargo y genera `index.html` y `descargas.html`.
-4. Revisa cambios y validaciones:
+1. Actualiza la versión SemVer en `package.json` y `src-tauri/Cargo.toml` con el mismo valor, por ejemplo `0.1.3`. Puedes usar `npm version patch --no-git-tag-version` para actualizar `package.json`.
+2. Si publicarás Android, incrementa `bundle.android.versionCode` en `src-tauri/tauri.conf.json`. Debe ser mayor que el de la APK instalada; este proyecto usa `1002` para `v0.1.2`, así que la versión siguiente debe usar al menos `1003`.
+3. Ejecuta las comprobaciones y confirma en el PR los cambios fuente, archivos generados y lockfiles que correspondan:
 
    ```sh
    npm run build:web
@@ -171,11 +167,30 @@ El APK local no queda firmado solo por ejecutar esos comandos. Para firmarlo, co
    git diff --check
    ```
 
-5. Confirma los archivos fuente, generados y lockfiles que correspondan; crea el commit y súbelo a `main`.
-6. Crea y publica la etiqueta de versión sobre ese commit, por ejemplo `v0.1.2`. Puedes hacerlo desde **GitHub → Releases → Draft a new release** eligiendo `main` como destino, o crear la etiqueta localmente y subirla. No hagas ambos caminos para la misma versión.
-7. Revisa **Actions → Publicar DevPal LATAM**. La validación y cada plataforma deben terminar correctamente; luego confirma que el release contiene los instaladores y firmas esperados.
+4. Espera a que las comprobaciones del PR terminen correctamente y fusiónalo en `main`.
 
-Si solo falla una plataforma por un secreto corregido, actualiza el secreto en GitHub y usa **Re-run failed jobs** cuando la ejecución haya terminado. No crees otra versión por un secreto mal copiado. Si el problema requiere cambiar el código del workflow, prepara una nueva versión con una etiqueta nueva; no muevas ni reutilices una etiqueta ya publicada.
+### Publicar desde la página de GitHub
+
+Haz estos pasos **una sola vez por versión**, después de confirmar el merge:
+
+1. Abre la rama `main` en **Code**. Confirma que el último commit incluye el merge y que `package.json` y `src-tauri/Cargo.toml` muestran la versión que vas a publicar. Para Android, confirma también que `bundle.android.versionCode` aumentó.
+2. Abre **Releases → Draft a new release**.
+3. En **Choose a tag**, escribe `vX.Y.Z` (por ejemplo, `v0.1.3`) y selecciona **Create new tag**. En el cuadro que aparece, confirma el nombre y pulsa **Create**. En **Target**, deja `main`. GitHub indica que la etiqueta se creará desde ese destino al publicar.
+4. En **Release title**, escribe `DevPal LATAM vX.Y.Z`.
+5. En **Release notes**, puedes pulsar **Generate release notes** o escribir un resumen breve. No hace falta adjuntar instaladores: los jobs de Actions los suben al mismo release.
+6. En las opciones de publicación, deja **Set as a pre-release** desmarcado y selecciona **Set as the latest release** (normalmente ya viene seleccionado).
+7. Pulsa **Publish release**. Esto publica la etiqueta y dispara automáticamente el workflow; no crees la etiqueta por separado ni publiques una segunda release para la misma versión.
+
+### Comprobar la compilación y descargar Android
+
+1. Abre **Actions → Publicar DevPal LATAM** y entra en la ejecución de la etiqueta `vX.Y.Z`. Debe corresponder al commit del merge en `main`.
+2. Espera a que `validate` y todos los jobs de plataforma terminen en verde. Para este proyecto, revisa especialmente `release (ubuntu-22.04, android, --apk)`. No descargues una APK mientras ese job siga ejecutándose o haya fallado.
+3. Vuelve a **Releases → DevPal LATAM vX.Y.Z** y confirma que aparecieron los instaladores y un archivo `.apk`. Descarga el APK adjunto a **esa versión**, no uno de un release anterior.
+4. Abre el APK descargado en Android y confirma la actualización cuando el sistema lo solicite. Para actualizar la app instalada deben coincidir su identificador y su firma; el `versionCode` nuevo debe ser mayor. Si Android dice que el paquete no es compatible o no se pudo instalar, no desinstales la app para forzarlo: revisa la versión descargada, la clave de firma y el `versionCode` para conservar los datos de la instalación existente.
+
+El job `validate` comprueba que los secretos estén configurados y que `ANDROID_KEY_BASE64` sea Base64 válido; eso por sí solo no demuestra que sea el mismo keystore de la APK anterior. Conserva el keystore original y verifica la instalación como actualización en un dispositivo que tenga la versión anterior.
+
+Si un job falla, abre sus detalles para ver el paso que falló. Si solo corregiste un secreto, actualízalo en **Settings → Secrets and variables → Actions** y usa **Re-run failed jobs** cuando la ejecución haya terminado; no publiques otra versión por un secreto mal copiado. Si hace falta cambiar el código del workflow, prepara y fusiona una versión nueva con una etiqueta nueva. No muevas ni reutilices una etiqueta ya publicada.
 
 ### Si Base64 devuelve `invalid input`
 
