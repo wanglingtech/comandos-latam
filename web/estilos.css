@@ -1273,6 +1273,12 @@ mark {
   .btn--primary { flex: 1; }
 }
 
+@media (orientation: landscape) and (max-height: 600px) {
+  body { overflow-x: hidden; overflow-y: auto; }
+  .app-shell { height: auto; min-height: 100dvh; }
+  .lista-viewport { max-height: min(38dvh, 220px); }
+}
+
 /* ===== Reduced motion ===== */
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
