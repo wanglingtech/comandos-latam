@@ -9,6 +9,8 @@ Esta carpeta explica cómo está organizado el proyecto, cómo se publican sus v
 3. [Mantenimiento y mejoras](03-mantenimiento-y-mejoras.md): cómo modificar el catálogo, validar cambios y priorizar el trabajo siguiente.
 4. [Licencia y derechos](04-licencia-y-derechos.md): alcance de la licencia propietaria y exclusiones de materiales de terceros.
 
+Para reutilizar el empaquetado Tauri en otros proyectos, consulta la [guía general de escritorio, Android, firma y diseño responsive](../EMPAQUETADO_TAURI.md).
+
 La licencia aplicable está en [`LICENSE`](../../LICENSE). El arte incluido se documenta por separado en [`arte/README.md`](../../arte/README.md).
 
 ## Matriz de publicación actual
@@ -19,7 +21,7 @@ La licencia aplicable está en [`LICENSE`](../../LICENSE). El arte incluido se d
 | Linux escritorio | AppImage y DEB, con artefactos de actualización firmados. |
 | Windows escritorio | Instalador NSIS `.exe` y artefactos de actualización firmados. |
 | Android | APK universal firmado con el keystore del proyecto. |
-| macOS | No está incluido en la matriz de GitHub Actions ni en los targets de bundle configurados. |
+| macOS | DMG generado por `macos-latest`; todavía no está firmado ni notarizado por Apple. |
 | iOS | No está configurado ni publicado por este repositorio. |
 
 Que Tauri reconozca una plataforma no significa que el proyecto ya genere, firme, pruebe o publique un instalador para ella.

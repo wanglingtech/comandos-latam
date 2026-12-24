@@ -153,12 +153,28 @@ npm run app:android:apk
 
 El APK local no queda firmado solo por ejecutar esos comandos. Para firmarlo, configura localmente `src-tauri/gen/android/keystore.properties` con `keyAlias`, `password` y `storeFile`, usando las credenciales de tu keystore. No lo compartas ni lo confirmes en Git. En GitHub Actions esa configuración se crea a partir de secretos y el resultado publicado es un APK universal firmado.
 
+### Responsive móvil y scroll global
+
+La app usa un contenedor de altura completa en escritorio y una lista de comandos con scroll propio. Un teléfono en horizontal puede tener un ancho CSS mayor que el breakpoint móvil por ancho; si solo se adapta por `max-width`, puede conservar `overflow: hidden` y bloquear el scroll del documento aunque la lista siga desplazándose.
+
+En este proyecto, `web/estilos.css` habilita el flujo vertical para orientación horizontal de poca altura y limita la lista para conservar su scroll interno:
+
+```css
+@media (orientation: landscape) and (max-height: 600px) {
+  body { overflow-x: hidden; overflow-y: auto; }
+  .app-shell { height: auto; min-height: 100dvh; }
+  .lista-viewport { max-height: min(38dvh, 220px); }
+}
+```
+
+Al cambiar el layout, prueba la página completa y la lista como dos áreas de scroll separadas. Los casos comprobados para este arreglo son `844×390`, `896×414`, `390×844` y `1365×768`: el footer debe ser alcanzable, no debe aparecer scroll horizontal y la lista debe mantener su desplazamiento interno. Repite la rotación dentro del APK/WebView real antes de considerar validada una corrección móvil.
+
 ## 5. Versionar y publicar
 
 Antes de fusionar el PR de una versión nueva:
 
-1. Actualiza la versión SemVer en `package.json` y `src-tauri/Cargo.toml` con el mismo valor, por ejemplo `0.1.3`. Puedes usar `npm version patch --no-git-tag-version` para actualizar `package.json`.
-2. Si publicarás Android, incrementa `bundle.android.versionCode` en `src-tauri/tauri.conf.json`. Debe ser mayor que el de la APK instalada; este proyecto usa `1002` para `v0.1.2`, así que la versión siguiente debe usar al menos `1003`.
+1. Actualiza la versión SemVer en `package.json` y `src-tauri/Cargo.toml` con el mismo valor, por ejemplo `0.1.4`. Puedes usar `npm version patch --no-git-tag-version` para actualizar `package.json`.
+2. Si publicarás Android, incrementa `bundle.android.versionCode` en `src-tauri/tauri.conf.json`. Debe ser mayor que el de la APK instalada; este proyecto usa `1003` para `v0.1.3`, así que la versión siguiente debe usar al menos `1004`.
 3. Ejecuta las comprobaciones y confirma en el PR los cambios fuente, archivos generados y lockfiles que correspondan:
 
    ```sh
@@ -175,7 +191,7 @@ Haz estos pasos **una sola vez por versión**, después de confirmar el merge:
 
 1. Abre la rama `main` en **Code**. Confirma que el último commit incluye el merge y que `package.json` y `src-tauri/Cargo.toml` muestran la versión que vas a publicar. Para Android, confirma también que `bundle.android.versionCode` aumentó.
 2. Abre **Releases → Draft a new release**.
-3. En **Choose a tag**, escribe `vX.Y.Z` (por ejemplo, `v0.1.3`) y selecciona **Create new tag**. En el cuadro que aparece, confirma el nombre y pulsa **Create**. En **Target**, deja `main`. GitHub indica que la etiqueta se creará desde ese destino al publicar.
+3. En **Choose a tag**, escribe `vX.Y.Z` (por ejemplo, `v0.1.4`) y selecciona **Create new tag**. En el cuadro que aparece, confirma el nombre y pulsa **Create**. En **Target**, deja `main`. GitHub indica que la etiqueta se creará desde ese destino al publicar.
 4. En **Release title**, escribe `DevPal LATAM vX.Y.Z`.
 5. En **Release notes**, puedes pulsar **Generate release notes** o escribir un resumen breve. No hace falta adjuntar instaladores: los jobs de Actions los suben al mismo release.
 6. En las opciones de publicación, deja **Set as a pre-release** desmarcado y selecciona **Set as the latest release** (normalmente ya viene seleccionado).
